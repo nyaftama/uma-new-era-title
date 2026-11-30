@@ -12,6 +12,14 @@
     </script>
 
     <meta charset="UTF-8">
+    <script>
+        try {
+            var savedLang = localStorage.getItem('uma_title_lang');
+            var browserLang = (Array.isArray(navigator.languages) && navigator.languages.length > 0 ? navigator.languages[0] : navigator.language) || 'ja';
+            var initialLang = (savedLang === 'ja' || savedLang === 'en') ? savedLang : (String(browserLang).toLowerCase().indexOf('ja') === 0 ? 'ja' : 'en');
+            document.documentElement.lang = initialLang;
+        } catch (e) {}
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <!-- キャッシュ制御 -->
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -38,7 +46,7 @@
     <!-- HEIC画像変換ライブラリ -->
     <script src="https://cdn.jsdelivr.net/npm/heic-to/dist/iife/heic-to.js"></script>
 
-    <link rel="stylesheet" href="css/style.css?v=1.06a">
+    <link rel="stylesheet" href="css/style.css?v=1.07">
 </head>
 
 <body>
@@ -46,17 +54,25 @@
         <!-- ヘッダーメタ情報 -->
         <div class="header-meta">
             <div class="version-group">
-                <span class="version-badge">v1.06a</span>
+                <span class="version-badge">v1.07</span>
                 <a href="https://github.com/nyaftama/uma-new-era-title#%E6%9B%B4%E6%96%B0%E5%B1%A5%E6%AD%B4"
-                    target="_blank" rel="noopener noreferrer" class="changelog-link">更新履歴</a>
+                    target="_blank" rel="noopener noreferrer" class="changelog-link" data-i18n="changelog">更新履歴</a>
             </div>
-            <a href="https://nyaftama.github.io/" target="_blank" rel="noopener noreferrer" class="credit-link">
+            <a href="https://nyaftama.github.io/" target="_blank" rel="noopener noreferrer" class="credit-link" data-i18n-html="creditLink">
                 作った人: <strong>@nyaftama</strong>
             </a>
         </div>
 
+        <!-- 言語切り替え -->
+        <div class="lang-switcher-bar">
+            <div class="lang-switcher" role="group" aria-label="言語切替" data-i18n-aria-label="langSwitcherAria">
+                <button type="button" id="langBtnJa" class="lang-btn is-active" data-lang="ja" lang="ja" aria-pressed="true">日本語</button>
+                <button type="button" id="langBtnEn" class="lang-btn" data-lang="en" lang="en" aria-pressed="false">EN</button>
+            </div>
+        </div>
+
         <!-- タイトル -->
-        <h1 class="main-title">
+        <h1 class="main-title" data-i18n-html="mainTitleHtml">
             劇場版レース名メーカー<br>
             <span class="sub-title">「新時代の扉」風 画像作成ツール</span>
         </h1>
@@ -65,8 +81,8 @@
         <div class="tool-links">
             <a href="https://nyaftama.github.io/uma-hyper-recovery/" target="_blank" rel="noopener noreferrer"
                 class="tool-link">
-                <span>なんでも超回復メーカー</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                <span data-i18n="toolHyperRecovery">なんでも超回復メーカー</span>
+                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                     stroke-linecap="round" stroke-linejoin="round">
                     <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
                     <polyline points="15 3 21 3 21 9"></polyline>
@@ -75,8 +91,8 @@
             </a>
             <a href="https://nyaftama.github.io/uma-ouen-baken/" target="_blank" rel="noopener noreferrer"
                 class="tool-link">
-                <span>推しバ券メーカー</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                <span data-i18n="toolOshiBaken">推しバ券メーカー</span>
+                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                     stroke-linecap="round" stroke-linejoin="round">
                     <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
                     <polyline points="15 3 21 3 21 9"></polyline>
@@ -84,8 +100,8 @@
                 </svg>
             </a>
             <a href="https://nyaftama.github.io/" target="_blank" rel="noopener noreferrer" class="tool-link-subtle">
-                <span>すべて見る</span>
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                <span data-i18n="toolViewAll">すべて見る</span>
+                <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                     stroke-linecap="round" stroke-linejoin="round">
                     <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
                     <polyline points="15 3 21 3 21 9"></polyline>
@@ -97,35 +113,35 @@
         <!-- 設定・入力エリア -->
         <div class="card">
             <div class="card-title">
-                <span>画像とテキストの設定</span>
+                <span data-i18n="cardSettingsTitle">画像とテキストの設定</span>
             </div>
 
             <!-- 画像アップロード -->
             <div id="dropzone" class="dropzone">
-                <svg class="dropzone-icon" viewBox="0 0 24 24">
+                <svg aria-hidden="true" class="dropzone-icon" viewBox="0 0 24 24">
                     <path
                         d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2z" />
                 </svg>
-                <div class="dropzone-text">背景画像を選択またはドラッグ＆ドロップ</div>
-                <div class="dropzone-subtext">クリップボードからの貼り付け（Ctrl+V / Cmd+V）にも対応</div>
+                <div class="dropzone-text" data-i18n="dropzoneText">背景画像を選択またはドラッグ＆ドロップ</div>
+                <div class="dropzone-subtext" data-i18n="dropzoneSubtext">クリップボードからの貼り付け（Ctrl+V / Cmd+V）にも対応</div>
                 <input type="file" id="fileInput" class="file-input" accept="image/*,.heic,.heif">
             </div>
 
             <!-- プライバシー注記 -->
             <p class="dropzone-privacy-note">
-                <svg class="privacy-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                <svg aria-hidden="true" class="privacy-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
                     <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                 </svg>
-                <span>画像はブラウザー内で処理されます。<br>サーバー等へアップロードされることはありません。</span>
+                <span data-i18n-html="privacyNoteHtml">画像はブラウザー内で処理されます。<br>サーバー等へアップロードされることはありません。</span>
             </p>
 
             <div class="dropzone-controls">
-                <button type="button" id="pasteImgBtn" class="btn btn-secondary btn-small">
+                <button type="button" id="pasteImgBtn" class="btn btn-secondary btn-small" data-i18n="pasteImgBtn">
                     画像を貼り付け
                 </button>
-                <button type="button" id="resetImgBtn" class="btn btn-secondary btn-small">
+                <button type="button" id="resetImgBtn" class="btn btn-secondary btn-small" data-i18n="resetImgBtn">
                     画像をリセット
                 </button>
             </div>
@@ -135,18 +151,19 @@
             <!-- 1行目: レース名入力（自動補完対応） -->
             <div class="form-group">
                 <label for="textLine1" class="form-label form-label-flex">
-                    <span>レース名</span>
+                    <span data-i18n="raceNameLabel">レース名</span>
                     <span class="form-label-note">4/50文字</span>
                 </label>
                 <div class="race-input-wrapper">
                     <input type="text" id="textLine1" class="input-text" value="東京優駿"
-                        placeholder="例: 東京優駿 / 皐月賞 / ジャパンカップ" maxlength="50" autocomplete="off">
+                        placeholder="例: 東京優駿 / 皐月賞 / ジャパンカップ" data-i18n-placeholder="raceNamePlaceholder" maxlength="50" autocomplete="off">
                     <button type="button" id="clearRaceInputBtn" class="clear-input-btn"
+                        aria-label="入力をクリア" data-i18n-aria-label="clearInputAria"
                         style="display: none;">&times;</button>
                     <div id="raceSuggestionsBox" class="suggestions-box" style="display: none;"></div>
                 </div>
                 <div id="textLine1Error" class="input-error-msg" style="display: none;">
-                    <svg class="error-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"
+                    <svg aria-hidden="true" class="error-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"
                         style="vertical-align: middle; margin-right: 4px;">
                         <path
                             d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
@@ -154,27 +171,46 @@
                     <span>エラーが発生しました</span>
                 </div>
 
+                <!-- 選択中レースの表記・開催条件切替パネル -->
+                <div id="raceVariantPanel" class="race-variant-panel" style="display: none;">
+                    <div class="variant-panel-header">
+                        <span id="raceVariantPanelTitle" class="variant-panel-title" data-i18n="variantPanelDefaultTitle">表記・開催条件の切替</span>
+                        <button type="button" id="closeVariantPanelBtn" class="variant-panel-close"
+                            aria-label="切替パネルを閉じる" data-i18n-aria-label="closeVariantPanelAria">&times;</button>
+                    </div>
+                    <div id="raceNotationRow" class="variant-row" style="display: none;">
+                        <span class="variant-row-label" data-i18n="variantNotationLabel">表記</span>
+                        <div id="raceNotationChips" class="variant-chips-group" role="group" aria-label="レース名の表記切替" data-i18n-aria-label="variantNotationAria">
+                        </div>
+                    </div>
+                    <div id="raceEditionRow" class="variant-row" style="display: none;">
+                        <span class="variant-row-label" data-i18n="variantEditionLabel">開催</span>
+                        <div id="raceEditionChips" class="variant-chips-group" role="group" aria-label="開催条件の切替" data-i18n-aria-label="variantEditionAria">
+                        </div>
+                    </div>
+                </div>
+
                 <!-- プリセット選択 -->
                 <div class="presets-wrapper">
-                    <button type="button" class="preset-chip" data-preset="東京優駿">東京優駿</button>
-                    <button type="button" class="preset-chip" data-preset="皐月賞">皐月賞</button>
-                    <button type="button" class="preset-chip" data-preset="ジャパンカップ">ジャパンカップ</button>
-                    <button type="button" class="preset-chip" data-preset="ホープフルステークス">ホープフルS</button>
-                    <button type="button" class="preset-chip" data-preset="弥生賞">弥生賞</button>
-                    <button type="button" class="preset-chip" data-preset="有馬記念">有馬記念</button>
-                    <button type="button" class="preset-chip" data-preset="宝塚記念">宝塚記念</button>
-                    <button type="button" class="preset-chip" data-preset="天皇賞（秋）">天皇賞(秋)</button>
-                    <button type="button" class="preset-chip" data-preset="桜花賞">桜花賞</button>
-                    <button type="button" class="preset-chip" data-preset="オークス">オークス</button>
-                    <button type="button" class="preset-chip" data-preset="菊花賞">菊花賞</button>
-                    <button type="button" class="preset-chip" data-preset="マイルチャンピオンシップ">マイルCS</button>
+                    <button type="button" class="preset-chip" data-preset="東京優駿" data-preset-en="Tokyo Yushun" data-label-ja="東京優駿" data-label-en="Tokyo Yushun">東京優駿</button>
+                    <button type="button" class="preset-chip" data-preset="皐月賞" data-preset-en="Satsuki Sho" data-label-ja="皐月賞" data-label-en="Satsuki Sho">皐月賞</button>
+                    <button type="button" class="preset-chip" data-preset="ジャパンカップ" data-preset-en="Japan Cup" data-label-ja="ジャパンカップ" data-label-en="Japan Cup">ジャパンカップ</button>
+                    <button type="button" class="preset-chip" data-preset="ホープフルステークス" data-preset-en="Hopeful Stakes" data-label-ja="ホープフルS" data-label-en="Hopeful S.">ホープフルS</button>
+                    <button type="button" class="preset-chip" data-preset="弥生賞" data-preset-en="Yayoi Sho Deep Impact Kinen" data-label-ja="弥生賞" data-label-en="Yayoi Sho">弥生賞</button>
+                    <button type="button" class="preset-chip" data-preset="有馬記念" data-preset-en="Arima Kinen" data-label-ja="有馬記念" data-label-en="Arima Kinen">有馬記念</button>
+                    <button type="button" class="preset-chip" data-preset="宝塚記念" data-preset-en="Takarazuka Kinen" data-label-ja="宝塚記念" data-label-en="Takarazuka Kinen">宝塚記念</button>
+                    <button type="button" class="preset-chip" data-preset="天皇賞（秋）" data-preset-en="Tenno Sho (Autumn)" data-label-ja="天皇賞(秋)" data-label-en="Tenno Sho (Autumn)">天皇賞(秋)</button>
+                    <button type="button" class="preset-chip" data-preset="桜花賞" data-preset-en="Oka Sho" data-label-ja="桜花賞" data-label-en="Oka Sho">桜花賞</button>
+                    <button type="button" class="preset-chip" data-preset="オークス" data-preset-en="Yushun Himba" data-label-ja="オークス" data-label-en="Yushun Himba">オークス</button>
+                    <button type="button" class="preset-chip" data-preset="菊花賞" data-preset-en="Kikuka Sho" data-label-ja="菊花賞" data-label-en="Kikuka Sho">菊花賞</button>
+                    <button type="button" class="preset-chip" data-preset="マイルチャンピオンシップ" data-preset-en="Mile Championship" data-label-ja="マイルCS" data-label-en="Mile CS">マイルCS</button>
                 </div>
                 <p class="presets-help-note">
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
                         <path
                             d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
                     </svg>
-                    <span>入力候補やプリセットを選択すると、自動的に対応するレース情報がセットされます。任意のレース名の入力も可能です。</span>
+                    <span data-i18n="presetsHelpNote">入力候補やプリセットを選択すると、自動的に対応するレース情報がセットされます。任意のレース名の入力も可能です。</span>
                 </p>
             </div>
 
@@ -182,85 +218,113 @@
 
             <!-- 2行目: レース詳細設定 -->
             <div class="form-group">
-                <label class="form-label">レース情報</label>
+                <label class="form-label" data-i18n="raceDetailsLabel">レース情報</label>
 
                 <div class="race-details-grid">
                     <!-- レース場 -->
                     <div class="detail-item-box" id="detailBoxCourse">
                         <div class="detail-item-header">
-                            <span class="detail-item-label">レース場</span>
-                            <input type="checkbox" id="enableCourse" class="detail-checkbox" title="レース場を表示" checked>
+                            <span class="detail-item-label" data-i18n="detailCourseLabel">レース場</span>
+                            <input type="checkbox" id="enableCourse" class="detail-checkbox" title="レース場を表示" data-i18n-title="showCourseTitle" checked>
                         </div>
                         <select id="courseSelect" class="select-control">
-                            <option value="札幌">札幌</option>
-                            <option value="函館">函館</option>
-                            <option value="新潟">新潟</option>
-                            <option value="福島">福島</option>
-                            <option value="中山">中山</option>
-                            <option value="東京" selected>東京</option>
-                            <option value="中京">中京</option>
-                            <option value="京都">京都</option>
-                            <option value="阪神">阪神</option>
-                            <option value="小倉">小倉</option>
-                            <option value="帯広">帯広</option>
-                            <option value="門別">門別</option>
-                            <option value="盛岡">盛岡</option>
-                            <option value="水沢">水沢</option>
-                            <option value="浦和">浦和</option>
-                            <option value="船橋">船橋</option>
-                            <option value="大井">大井</option>
-                            <option value="川崎">川崎</option>
-                            <option value="金沢">金沢</option>
-                            <option value="笠松">笠松</option>
-                            <option value="名古屋">名古屋</option>
-                            <option value="園田">園田</option>
-                            <option value="姫路">姫路</option>
-                            <option value="高知">高知</option>
-                            <option value="佐賀">佐賀</option>
-                            <option value="アスコット">アスコット</option>
-                            <option value="アブドゥルアジーズ">アブドゥルアジーズ</option>
-                            <option value="ヴェリフェディ">ヴェリフェディ</option>
-                            <option value="ガルフストリーム">ガルフストリーム</option>
-                            <option value="キーンランド">キーンランド</option>
-                            <option value="グッドウッド">グッドウッド</option>
-                            <option value="クランジ">クランジ</option>
-                            <option value="コーフィールド">コーフィールド</option>
-                            <option value="サラトガ">サラトガ</option>
-                            <option value="サンクルー">サンクルー</option>
-                            <option value="サンタアニタパーク">サンタアニタパーク</option>
-                            <option value="シャティン">シャティン</option>
-                            <option value="シャンティイ">シャンティイ</option>
-                            <option value="セランゴール">セランゴール</option>
-                            <option value="ソウル">ソウル</option>
-                            <option value="チャーチルダウンズ">チャーチルダウンズ</option>
-                            <option value="デルマー">デルマー</option>
-                            <option value="ドーヴィル">ドーヴィル</option>
-                            <option value="ナドアルシバ">ナドアルシバ</option>
-                            <option value="ニューマーケット">ニューマーケット</option>
-                            <option value="ハッピーバレー">ハッピーバレー</option>
-                            <option value="ピムリコ">ピムリコ</option>
-                            <option value="フレミントン">フレミントン</option>
-                            <option value="ベルモントパーク">ベルモントパーク</option>
-                            <option value="ムーニーバレー">ムーニーバレー</option>
-                            <option value="メイダン">メイダン</option>
-                            <option value="ヨーク">ヨーク</option>
-                            <option value="ランドウィック">ランドウィック</option>
-                            <option value="レパーズタウン">レパーズタウン</option>
-                            <option value="ローズヒル">ローズヒル</option>
-                            <option value="ロンシャン">ロンシャン</option>
+                            <optgroup label="中央競馬" data-group-ja="中央競馬" data-group-en="JRA (Central)">
+                                <option value="札幌">札幌</option>
+                                <option value="函館">函館</option>
+                                <option value="新潟">新潟</option>
+                                <option value="福島">福島</option>
+                                <option value="中山">中山</option>
+                                <option value="東京" selected>東京</option>
+                                <option value="中京">中京</option>
+                                <option value="京都">京都</option>
+                                <option value="阪神">阪神</option>
+                                <option value="小倉">小倉</option>
+                            </optgroup>
+                            <optgroup label="地方競馬" data-group-ja="地方競馬" data-group-en="NAR (Regional)">
+                                <option value="帯広">帯広</option>
+                                <option value="門別">門別</option>
+                                <option value="盛岡">盛岡</option>
+                                <option value="水沢">水沢</option>
+                                <option value="浦和">浦和</option>
+                                <option value="船橋">船橋</option>
+                                <option value="大井">大井</option>
+                                <option value="川崎">川崎</option>
+                                <option value="金沢">金沢</option>
+                                <option value="笠松">笠松</option>
+                                <option value="名古屋">名古屋</option>
+                                <option value="園田">園田</option>
+                                <option value="姫路">姫路</option>
+                                <option value="高知">高知</option>
+                                <option value="佐賀">佐賀</option>
+                            </optgroup>
+                            <optgroup label="香港" data-group-ja="香港" data-group-en="Hong Kong">
+                                <option value="シャティン">シャティン</option>
+                                <option value="ハッピーバレー">ハッピーバレー</option>
+                            </optgroup>
+                            <optgroup label="UAE" data-group-ja="UAE" data-group-en="UAE">
+                                <option value="メイダン">メイダン</option>
+                                <option value="ナドアルシバ">ナドアルシバ</option>
+                            </optgroup>
+                            <optgroup label="サウジアラビア" data-group-ja="サウジアラビア" data-group-en="Saudi Arabia">
+                                <option value="アブドゥルアジーズ">アブドゥルアジーズ</option>
+                            </optgroup>
+                            <optgroup label="韓国" data-group-ja="韓国" data-group-en="South Korea">
+                                <option value="ソウル">ソウル</option>
+                            </optgroup>
+                            <optgroup label="シンガポール" data-group-ja="シンガポール" data-group-en="Singapore">
+                                <option value="クランジ">クランジ</option>
+                            </optgroup>
+                            <optgroup label="マレーシア" data-group-ja="マレーシア" data-group-en="Malaysia">
+                                <option value="セランゴール">セランゴール</option>
+                            </optgroup>
+                            <optgroup label="フランス" data-group-ja="フランス" data-group-en="France">
+                                <option value="ロンシャン">ロンシャン</option>
+                                <option value="シャンティイ">シャンティイ</option>
+                                <option value="ドーヴィル">ドーヴィル</option>
+                                <option value="サンクルー">サンクルー</option>
+                            </optgroup>
+                            <optgroup label="イギリス" data-group-ja="イギリス" data-group-en="United Kingdom">
+                                <option value="アスコット">アスコット</option>
+                                <option value="ニューマーケット">ニューマーケット</option>
+                                <option value="ヨーク">ヨーク</option>
+                                <option value="グッドウッド">グッドウッド</option>
+                            </optgroup>
+                            <optgroup label="アイルランド" data-group-ja="アイルランド" data-group-en="Ireland">
+                                <option value="レパーズタウン">レパーズタウン</option>
+                            </optgroup>
+                            <optgroup label="アメリカ" data-group-ja="アメリカ" data-group-en="United States">
+                                <option value="チャーチルダウンズ">チャーチルダウンズ</option>
+                                <option value="サンタアニタパーク">サンタアニタパーク</option>
+                                <option value="デルマー">デルマー</option>
+                                <option value="ベルモントパーク">ベルモントパーク</option>
+                                <option value="サラトガ">サラトガ</option>
+                                <option value="ピムリコ">ピムリコ</option>
+                                <option value="ガルフストリーム">ガルフストリーム</option>
+                                <option value="キーンランド">キーンランド</option>
+                            </optgroup>
+                            <optgroup label="オーストラリア" data-group-ja="オーストラリア" data-group-en="Australia">
+                                <option value="フレミントン">フレミントン</option>
+                                <option value="コーフィールド">コーフィールド</option>
+                                <option value="ムーニーバレー">ムーニーバレー</option>
+                                <option value="ランドウィック">ランドウィック</option>
+                                <option value="ローズヒル">ローズヒル</option>
+                            </optgroup>
+                            <optgroup label="トルコ" data-group-ja="トルコ" data-group-en="Turkey">
+                                <option value="ヴェリフェディ">ヴェリフェディ</option>
+                            </optgroup>
                             <option value="custom">カスタム...</option>
                         </select>
-                        <a href="#" class="custom-shortcut-link" data-target="courseSelect" role="button">カスタム</a>
-                        <input type="text" id="courseInput" class="detail-custom-input" value="東京" placeholder="レース場名"
+                        <a href="#" class="custom-shortcut-link" data-target="courseSelect" role="button" data-i18n="customShortcut">カスタム</a>
+                        <input type="text" id="courseInput" class="detail-custom-input" value="" placeholder="レース場名" data-i18n-placeholder="courseInputPlaceholder"
                             style="display: none;">
-                        <span id="courseCharHint" class="input-char-hint" style="display: none;">10文字まで</span>
+                        <span id="courseCharHint" class="input-char-hint" style="display: none;" data-i18n="max10Chars">10文字まで</span>
                     </div>
 
                     <!-- コース -->
                     <div class="detail-item-box" id="detailBoxFieldType">
                         <div class="detail-item-header">
-                            <span class="detail-item-label">コース</span>
-                            <input type="checkbox" id="enableFieldType" class="detail-checkbox" title="コースを表示" checked>
+                            <span class="detail-item-label" data-i18n="detailFieldTypeLabel">コース</span>
+                            <input type="checkbox" id="enableFieldType" class="detail-checkbox" title="コースを表示" data-i18n-title="showFieldTypeTitle" checked>
                         </div>
                         <select id="fieldTypeSelect" class="select-control">
                             <option value="芝" selected>芝</option>
@@ -269,17 +333,17 @@
                             <option value="オールウェザー">オールウェザー</option>
                             <option value="custom">カスタム...</option>
                         </select>
-                        <a href="#" class="custom-shortcut-link" data-target="fieldTypeSelect" role="button">カスタム</a>
-                        <input type="text" id="fieldTypeInput" class="detail-custom-input" value="芝" placeholder="コース"
+                        <a href="#" class="custom-shortcut-link" data-target="fieldTypeSelect" role="button" data-i18n="customShortcut">カスタム</a>
+                        <input type="text" id="fieldTypeInput" class="detail-custom-input" value="" placeholder="コース" data-i18n-placeholder="fieldTypeInputPlaceholder"
                             style="display: none;">
-                        <span id="fieldTypeCharHint" class="input-char-hint" style="display: none;">10文字まで</span>
+                        <span id="fieldTypeCharHint" class="input-char-hint" style="display: none;" data-i18n="max10Chars">10文字まで</span>
                     </div>
 
                     <!-- 回り -->
                     <div class="detail-item-box" id="detailBoxDirection">
                         <div class="detail-item-header">
-                            <span class="detail-item-label">回り</span>
-                            <input type="checkbox" id="enableDirection" class="detail-checkbox" title="回りを表示" checked>
+                            <span class="detail-item-label" data-i18n="detailDirectionLabel">回り</span>
+                            <input type="checkbox" id="enableDirection" class="detail-checkbox" title="回りを表示" data-i18n-title="showDirectionTitle" checked>
                         </div>
                         <select id="directionSelect" class="select-control">
                             <option value="左" selected>左</option>
@@ -295,8 +359,8 @@
                     <!-- 距離 -->
                     <div class="detail-item-box" id="detailBoxDist">
                         <div class="detail-item-header">
-                            <span class="detail-item-label">距離</span>
-                            <input type="checkbox" id="enableDist" class="detail-checkbox" title="距離を表示" checked>
+                            <span class="detail-item-label" data-i18n="detailDistLabel">距離</span>
+                            <input type="checkbox" id="enableDist" class="detail-checkbox" title="距離を表示" data-i18n-title="showDistTitle" checked>
                         </div>
                         <select id="distSelect" class="select-control">
                             <option value="1000m">1000m</option>
@@ -319,10 +383,10 @@
                             <option value="3600m">3600m</option>
                             <option value="custom">カスタム...</option>
                         </select>
-                        <a href="#" class="custom-shortcut-link" data-target="distSelect" role="button">カスタム</a>
+                        <a href="#" class="custom-shortcut-link" data-target="distSelect" role="button" data-i18n="customShortcut">カスタム</a>
                         <div id="distCustomWrapper" class="custom-input-with-unit" style="display: none;">
                             <input type="text" id="distInput" class="detail-custom-input" value=""
-                                placeholder="例: 2400">
+                                placeholder="例: 2400" data-i18n-placeholder="distInputPlaceholder">
                             <span class="unit-suffix">m</span>
                         </div>
                     </div>
@@ -330,8 +394,8 @@
                     <!-- 天候 -->
                     <div class="detail-item-box" id="detailBoxWeather">
                         <div class="detail-item-header">
-                            <span class="detail-item-label">天候</span>
-                            <input type="checkbox" id="enableWeather" class="detail-checkbox" title="天候を表示" checked>
+                            <span class="detail-item-label" data-i18n="detailWeatherLabel">天候</span>
+                            <input type="checkbox" id="enableWeather" class="detail-checkbox" title="天候を表示" data-i18n-title="showWeatherTitle" checked>
                         </div>
                         <select id="weatherSelect" class="select-control">
                             <option value="晴">晴</option>
@@ -346,8 +410,8 @@
                     <!-- バ場状態 -->
                     <div class="detail-item-box" id="detailBoxCondition">
                         <div class="detail-item-header">
-                            <span class="detail-item-label">バ場状態</span>
-                            <input type="checkbox" id="enableCondition" class="detail-checkbox" title="バ場状態を表示" checked>
+                            <span class="detail-item-label" data-i18n="detailConditionLabel">バ場状態</span>
+                            <input type="checkbox" id="enableCondition" class="detail-checkbox" title="バ場状態を表示" data-i18n-title="showConditionTitle" checked>
                         </div>
                         <select id="conditionSelect" class="select-control">
                             <option value="良">良</option>
@@ -356,10 +420,10 @@
                             <option value="不良">不良</option>
                             <option value="custom">バ場水分...</option>
                         </select>
-                        <a href="#" class="custom-shortcut-link" data-target="conditionSelect" role="button">バ場水分</a>
+                        <a href="#" class="custom-shortcut-link" data-target="conditionSelect" role="button" data-i18n="moistureShortcut">バ場水分</a>
                         <div id="conditionCustomWrapper" class="custom-input-with-unit" style="display: none;">
                             <input type="text" id="conditionInput" class="detail-custom-input" value=""
-                                placeholder="例: 1.5">
+                                placeholder="例: 1.5" data-i18n-placeholder="conditionInputPlaceholder">
                             <span class="unit-suffix">%</span>
                         </div>
                     </div>
@@ -371,20 +435,20 @@
         <!-- プレビューエリア -->
         <div class="card canvas-card">
             <div class="card-title" style="width: 100%;">
-                <span>プレビュー</span>
+                <span data-i18n="previewTitle">プレビュー</span>
             </div>
 
             <!-- ツールバー操作 -->
             <div class="canvas-toolbar">
                 <div class="toolbar-toggle-group">
-                    <label class="letterbox-toggle is-active" id="letterboxToggle" title="上下に黒帯を追加">
+                    <label class="letterbox-toggle is-active" id="letterboxToggle" title="上下に黒帯を追加" data-i18n-title="letterboxTitle">
                         <input type="checkbox" id="letterboxCheckbox" checked>
-                        <span>黒帯を追加</span>
+                        <span data-i18n="letterboxLabel">黒帯を追加</span>
                     </label>
 
-                    <label class="letterbox-toggle" id="brightenToggle" title="背景画像を少し明るく調整">
+                    <label class="letterbox-toggle" id="brightenToggle" title="背景画像を少し明るく調整" data-i18n-title="brightenTitle">
                         <input type="checkbox" id="brightenCheckbox">
-                        <span>明るさ調整</span>
+                        <span data-i18n="brightenLabel">明るさ調整</span>
                     </label>
                 </div>
 
@@ -393,67 +457,67 @@
                         <label class="radio-option">
                             <input type="radio" name="dragTarget" value="text">
                             <span class="radio-custom"></span>
-                            <span class="radio-text">文字を移動</span>
+                            <span class="radio-text" data-i18n="dragMoveText">文字を移動</span>
                         </label>
                         <label class="radio-option">
                             <input type="radio" name="dragTarget" value="image" checked>
                             <span class="radio-custom"></span>
-                            <span class="radio-text">画像を移動</span>
+                            <span class="radio-text" data-i18n="dragMoveImage">画像を移動</span>
                         </label>
                     </div>
                 </div>
 
                 <div class="rotate-controls">
                     <button type="button" id="rotateImgLeftBtn" class="btn btn-secondary btn-small">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                        <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                             style="vertical-align: middle; margin-right: 4px;">
                             <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
                             <path d="M3 3v5h5" />
                         </svg>
-                        左回転
+                        <span data-i18n="rotateLeftBtn">左回転</span>
                     </button>
                     <button type="button" id="rotateImgRightBtn" class="btn btn-secondary btn-small">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                        <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                             style="vertical-align: middle; margin-right: 4px;">
                             <path d="M21 12a9 9 0 1 1-9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
                             <path d="M21 3v5h-5" />
                         </svg>
-                        右回転
+                        <span data-i18n="rotateRightBtn">右回転</span>
                     </button>
                 </div>
             </div>
 
             <div class="canvas-wrapper">
-                <label class="canvas-lock-toggle" id="canvasLockToggle" title="キャンバスの操作をロック / 解除">
+                <label class="canvas-lock-toggle" id="canvasLockToggle" title="キャンバスの操作をロック / 解除" data-i18n-title="canvasLockTitle">
                     <input type="checkbox" id="canvasLockCheckbox">
-                    <svg class="lock-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                    <svg aria-hidden="true" class="lock-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
                         <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                     </svg>
-                    <span>ロック</span>
+                    <span data-i18n="canvasLockLabel">ロック</span>
                 </label>
                 <canvas id="previewCanvas" width="1067" height="600"></canvas>
             </div>
 
             <div class="canvas-controls">
-                <button type="button" id="redrawBtn" class="btn btn-secondary btn-small">
+                <button type="button" id="redrawBtn" class="btn btn-secondary btn-small" data-i18n="redrawBtn">
                     再描画
                 </button>
-                <button type="button" id="resetBtn" class="btn btn-secondary btn-small">
+                <button type="button" id="resetBtn" class="btn btn-secondary btn-small" data-i18n="resetBtn">
                     設定をリセット
                 </button>
             </div>
 
             <!-- 詳細設定アコーディオン -->
             <details class="advanced-settings">
-                <summary>詳細設定（文字サイズ・位置・画像拡大率・明るさ）</summary>
+                <summary data-i18n="advancedSettingsSummary">詳細設定（文字サイズ・位置・画像拡大率・明るさ）</summary>
 
                 <div class="settings-grid">
                     <div class="form-group">
-                        <label for="textSizeLine1" class="form-label">文字サイズ (1行目)</label>
+                        <label for="textSizeLine1" class="form-label" data-i18n="textSizeLine1Label">文字サイズ (1行目)</label>
                         <div class="range-wrapper">
                             <input type="range" id="textSizeLine1" class="range-input" min="40" max="240" value="188">
                             <span id="textSizeLine1Val" class="range-val">188</span>
@@ -461,7 +525,7 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="textSizeLine2" class="form-label">文字サイズ (2行目)</label>
+                        <label for="textSizeLine2" class="form-label" data-i18n="textSizeLine2Label">文字サイズ (2行目)</label>
                         <div class="range-wrapper">
                             <input type="range" id="textSizeLine2" class="range-input" min="10" max="60" value="40">
                             <span id="textSizeLine2Val" class="range-val">40</span>
@@ -469,7 +533,7 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="posY" class="form-label">文字の上下位置 (Y)</label>
+                        <label for="posY" class="form-label" data-i18n="posYLabel">文字の上下位置 (Y)</label>
                         <div class="range-wrapper">
                             <input type="range" id="posY" class="range-input" min="10" max="90" value="50">
                             <span id="posYVal" class="range-val">50%</span>
@@ -477,7 +541,7 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="posX" class="form-label">文字の左右位置 (X)</label>
+                        <label for="posX" class="form-label" data-i18n="posXLabel">文字の左右位置 (X)</label>
                         <div class="range-wrapper">
                             <input type="range" id="posX" class="range-input" min="10" max="90" value="50">
                             <span id="posXVal" class="range-val">50%</span>
@@ -485,7 +549,7 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="imgScale" class="form-label">画像の拡大率</label>
+                        <label for="imgScale" class="form-label" data-i18n="imgScaleLabel">画像の拡大率</label>
                         <div class="range-wrapper">
                             <input type="range" id="imgScale" class="range-input" min="50" max="250" value="100">
                             <span id="imgScaleVal" class="range-val">100%</span>
@@ -493,7 +557,7 @@
                     </div>
 
                     <div class="form-group" id="imgBrightnessWrapper">
-                        <label for="imgBrightness" class="form-label">画像の明るさ</label>
+                        <label for="imgBrightness" class="form-label" data-i18n="imgBrightnessLabel">画像の明るさ</label>
                         <div class="range-wrapper">
                             <input type="range" id="imgBrightness" class="range-input" min="100" max="200" value="130">
                             <span id="imgBrightnessVal" class="range-val">130%</span>
@@ -504,10 +568,10 @@
 
             <!-- アクションボタン -->
             <div class="btn-group">
-                <button type="button" id="generateBtn" class="issue-btn issue-btn-secondary">
+                <button type="button" id="generateBtn" class="issue-btn issue-btn-secondary" data-i18n="generateBtn">
                     静止画を生成
                 </button>
-                <button type="button" id="generateGifBtn" class="issue-btn">
+                <button type="button" id="generateGifBtn" class="issue-btn" data-i18n="generateGifBtn">
                     GIFアニメを生成
                 </button>
             </div>
@@ -515,86 +579,111 @@
 
         <!-- フッター -->
         <footer>
-            <p>※当ツールは「ウマ娘 プリティーダービー」の非公式ツールです。</p>
+            <p data-i18n="footerDisclaimer">※当ツールは「ウマ娘 プリティーダービー」の非公式ツールです。</p>
             <p>&copy; 2026 nyaftama</p>
         </footer>
     </div>
 
     <!-- 保存・共有モーダル -->
-    <div id="shareModal" class="modal-overlay">
+    <div id="shareModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="shareModalHeading">
         <div class="modal-content">
             <!-- 静止画表示 -->
-            <div id="shareStep1">
-                <h3 class="modal-title">レース名画像が完成しました！</h3>
-                <p class="modal-desc">
-                    画像を長押し（または右クリック）でデバイスに保存できます。<br>
-                    <span
-                        style="color: var(--primary-dark); font-weight: bold;">X（Twitter）でシェアする際は、保存した画像を添付してください。</span>
-                </p>
-
-                <div class="modal-image-wrapper">
-                    <img id="shareImagePreview" src="" alt="レース名カット画像">
+            <div id="shareStep1" class="modal-step">
+                <div class="modal-header">
+                    <h3 class="modal-title" id="shareModalHeading">
+                        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="currentColor">
+                            <path d="M6.002 5.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0" />
+                            <path d="M2.002 1a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2zm12 1a1 1 0 0 1 1 1v6.5l-3.777-1.947a.5.5 0 0 0-.577.093l-3.71 3.71-2.66-1.772a.5.5 0 0 0-.63.062L1.002 12V3a1 1 0 0 1 1-1z" />
+                        </svg>
+                        <span data-i18n="modalImageReadyTitle">レース名画像が完成しました！</span>
+                    </h3>
+                    <button type="button" class="btn-close" id="closeModalHeaderBtn" aria-label="閉じる" data-i18n-aria-label="closeBtn">
+                        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                            <path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z" />
+                        </svg>
+                    </button>
                 </div>
 
-                <div class="modal-actions">
-                    <button type="button" id="downloadModalBtn" class="btn btn-primary">
-                        ダウンロード
+                <div class="modal-body">
+                    <p class="modal-desc" data-i18n-html="modalSaveDescHtml">
+                        画像を長押し（または右クリック）でデバイスに保存できます。<br>
+                        <span
+                            style="color: var(--primary-hover, #1b5e20); font-weight: bold;">X（Twitter）でシェアする際は、保存した画像を添付してください。</span>
+                    </p>
+
+                    <div class="modal-image-wrapper">
+                        <img id="shareImagePreview" src="" alt="レース名カット画像" data-i18n-alt="modalImageAlt">
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" id="closeModalBtn" class="btn btn-secondary" data-i18n="closeBtn">
+                        閉じる
                     </button>
-                    <a id="twitterShareBtn" class="btn btn-twitter" href="#" target="_blank" rel="noopener noreferrer">
+                    <a id="twitterShareBtn" class="btn btn-twitter" href="#" target="_blank" rel="noopener noreferrer" data-i18n="shareOnXBtn">
                         Xでシェア
                     </a>
-                </div>
-
-                <div class="modal-actions-secondary">
-                    <button type="button" id="closeModalBtn" class="btn btn-secondary" style="width: 100%;">
-                        閉じる
+                    <button type="button" id="downloadModalBtn" class="btn btn-primary" data-i18n="downloadBtn">
+                        ダウンロード
                     </button>
                 </div>
             </div>
 
             <!-- GIFアニメ表示 -->
-            <div id="shareStepGif" style="display: none;">
-                <h3 class="modal-title" id="gifModalTitle">GIFアニメを生成中...</h3>
-
-                <!-- 生成中表示 -->
-                <div id="gifLoadingState" class="gif-loading-area">
-                    <div class="gif-spinner"></div>
-                    <p class="modal-desc">しばらくお待ちください</p>
+            <div id="shareStepGif" class="modal-step" style="display: none;">
+                <div class="modal-header">
+                    <h3 class="modal-title">
+                        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="currentColor">
+                            <path d="M0 1a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1zm4 0v6h8V1zm8 8H4v6h8zM1 1v2h2V1zm2 3H1v2h2zM1 7v2h2V7zm2 3H1v2h2zm-2 3v2h2v-2zM15 1h-2v2h2zm-2 3v2h2V4zm2 3h-2v2h2zm-2 3v2h2v-2zm2 3h-2v2h2z" />
+                        </svg>
+                        <span id="gifModalTitle" data-i18n="modalGifGeneratingTitle">GIFアニメを生成中...</span>
+                    </h3>
+                    <button type="button" class="btn-close" id="closeGifModalHeaderBtn" aria-label="閉じる" data-i18n-aria-label="closeBtn">
+                        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                            <path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z" />
+                        </svg>
+                    </button>
                 </div>
 
-                <!-- 生成完了表示 -->
-                <div id="gifResultState" style="display: none;">
-                    <p class="modal-desc">
-                        画像を長押し（または右クリック）でデバイスに保存できます。<br>
-                        <span
-                            style="color: var(--primary-dark); font-weight: bold;">X（Twitter）でシェアする際は、保存した画像を添付してください。</span>
-                    </p>
-                    <div class="modal-image-wrapper">
-                        <img id="gifPreview" src="" alt="GIFアニメプレビュー">
+                <div class="modal-body">
+                    <!-- 生成中表示 -->
+                    <div id="gifLoadingState" class="gif-loading-area">
+                        <div class="gif-spinner"></div>
+                        <p class="modal-desc" data-i18n="modalGifWaitDesc">しばらくお待ちください</p>
                     </div>
-                    <!-- GIFシークバー表示 -->
-                    <div class="gif-seekbar-container">
-                        <div class="gif-seekbar-track">
-                            <div id="gifSeekbarFill" class="gif-seekbar-fill"></div>
+
+                    <!-- 生成完了表示 -->
+                    <div id="gifResultState" style="display: none;">
+                        <p class="modal-desc" data-i18n-html="modalSaveDescHtml">
+                            画像を長押し（または右クリック）でデバイスに保存できます。<br>
+                            <span
+                                style="color: var(--primary-hover, #1b5e20); font-weight: bold;">X（Twitter）でシェアする際は、保存した画像を添付してください。</span>
+                        </p>
+                        <div class="modal-image-wrapper">
+                            <img id="gifPreview" src="" alt="GIFアニメプレビュー" data-i18n-alt="modalGifAlt">
                         </div>
-                        <div class="gif-seekbar-time">
-                            <span id="gifCurrentTime">0.0s</span> / 3.5s
+                        <!-- GIFシークバー表示 -->
+                        <div class="gif-seekbar-container">
+                            <div class="gif-seekbar-track">
+                                <div id="gifSeekbarFill" class="gif-seekbar-fill"></div>
+                            </div>
+                            <div class="gif-seekbar-time">
+                                <span id="gifCurrentTime">0.0s</span> / 3.5s
+                            </div>
                         </div>
-                    </div>
-                    <div class="modal-actions">
-                        <button type="button" id="downloadGifBtn" class="btn btn-primary">
-                            ダウンロード
-                        </button>
-                        <a id="gifTwitterShareBtn" class="btn btn-twitter" href="#" target="_blank"
-                            rel="noopener noreferrer">
-                            Xでシェア
-                        </a>
                     </div>
                 </div>
 
-                <div class="modal-actions-secondary">
-                    <button type="button" id="closeGifModalBtn" class="btn btn-secondary" style="width: 100%;">
+                <div class="modal-footer">
+                    <button type="button" id="closeGifModalBtn" class="btn btn-secondary" data-i18n="closeBtn">
                         閉じる
+                    </button>
+                    <a id="gifTwitterShareBtn" class="btn btn-twitter" href="#" target="_blank"
+                        rel="noopener noreferrer" data-i18n="shareOnXBtn" style="display: none;">
+                        Xでシェア
+                    </a>
+                    <button type="button" id="downloadGifBtn" class="btn btn-primary" data-i18n="downloadBtn" style="display: none;">
+                        ダウンロード
                     </button>
                 </div>
             </div>
@@ -605,7 +694,7 @@
     <div id="toast" class="toast"></div>
 
     <script src="https://cdn.jsdelivr.net/npm/gif.js@0.2.0/dist/gif.js"></script>
-    <script src="js/app.js?v=1.06a" defer></script>
+    <script src="js/app.js?v=1.07" defer></script>
 </body>
 
 </html>

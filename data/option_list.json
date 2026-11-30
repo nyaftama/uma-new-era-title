@@ -1,0 +1,144 @@
+{
+  "racecourse_name": [
+    {
+      "group": "中央競馬",
+      "group_en": "JRA (Central)",
+      "items": [
+        { "name": "札幌", "name_en": "Sapporo", "direction": "右" },
+        { "name": "函館", "name_en": "Hakodate", "direction": "右" },
+        { "name": "新潟", "name_en": "Niigata", "direction": "左" },
+        { "name": "福島", "name_en": "Fukushima", "direction": "右" },
+        { "name": "中山", "name_en": "Nakayama", "direction": "右" },
+        { "name": "東京", "name_en": "Tokyo", "direction": "左" },
+        { "name": "中京", "name_en": "Chukyo", "direction": "左" },
+        { "name": "京都", "name_en": "Kyoto", "direction": "右" },
+        { "name": "阪神", "name_en": "Hanshin", "direction": "右" },
+        { "name": "小倉", "name_en": "Kokura", "direction": "右" }
+      ]
+    },
+    {
+      "group": "地方競馬",
+      "group_en": "NAR (Regional)",
+      "items": [
+        { "name": "帯広", "name_en": "Obihiro", "direction": "直線" },
+        { "name": "門別", "name_en": "Monbetsu", "direction": "右" },
+        { "name": "盛岡", "name_en": "Morioka", "direction": "左" },
+        { "name": "水沢", "name_en": "Mizusawa", "direction": "右" },
+        { "name": "浦和", "name_en": "Urawa", "direction": "左" },
+        { "name": "船橋", "name_en": "Funabashi", "direction": "左" },
+        { "name": "大井", "name_en": "Oi", "direction": "右" },
+        { "name": "川崎", "name_en": "Kawasaki", "direction": "左" },
+        { "name": "金沢", "name_en": "Kanazawa", "direction": "右" },
+        { "name": "笠松", "name_en": "Kasamatsu", "direction": "右" },
+        { "name": "名古屋", "name_en": "Nagoya", "direction": "右" },
+        { "name": "園田", "name_en": "Sonoda", "direction": "右" },
+        { "name": "姫路", "name_en": "Himeji", "direction": "右" },
+        { "name": "高知", "name_en": "Kochi", "direction": "右" },
+        { "name": "佐賀", "name_en": "Saga", "direction": "右" }
+      ]
+    },
+    {
+      "group": "香港",
+      "group_en": "Hong Kong",
+      "items": [
+        { "name": "シャティン", "name_en": "Sha Tin", "direction": "右" },
+        { "name": "ハッピーバレー", "name_en": "Happy Valley", "direction": "右" }
+      ]
+    },
+    {
+      "group": "UAE",
+      "group_en": "UAE",
+      "items": [
+        { "name": "メイダン", "name_en": "Meydan", "direction": "左" },
+        { "name": "ナドアルシバ", "name_en": "Nad Al Sheba", "direction": "左" }
+      ]
+    },
+    {
+      "group": "サウジアラビア",
+      "group_en": "Saudi Arabia",
+      "items": [
+        { "name": "アブドゥルアジーズ", "name_en": "King Abdulaziz", "direction": "左" }
+      ]
+    },
+    {
+      "group": "韓国",
+      "group_en": "South Korea",
+      "items": [
+        { "name": "ソウル", "name_en": "Seoul", "direction": "左" }
+      ]
+    },
+    {
+      "group": "シンガポール",
+      "group_en": "Singapore",
+      "items": [
+        { "name": "クランジ", "name_en": "Kranji", "direction": "左" }
+      ]
+    },
+    {
+      "group": "マレーシア",
+      "group_en": "Malaysia",
+      "items": [
+        { "name": "セランゴール", "name_en": "Selangor", "direction": "左" }
+      ]
+    },
+    {
+      "group": "フランス",
+      "group_en": "France",
+      "items": [
+        { "name": "ロンシャン", "name_en": "Longchamp", "direction": "右" },
+        { "name": "シャンティイ", "name_en": "Chantilly", "direction": "右" },
+        { "name": "ドーヴィル", "name_en": "Deauville", "direction": "右" },
+        { "name": "サンクルー", "name_en": "Saint-Cloud", "direction": "左" }
+      ]
+    },
+    {
+      "group": "イギリス",
+      "group_en": "United Kingdom",
+      "items": [
+        { "name": "アスコット", "name_en": "Ascot", "direction": "右" },
+        { "name": "ニューマーケット", "name_en": "Newmarket", "direction": "右" },
+        { "name": "ヨーク", "name_en": "York", "direction": "左" },
+        { "name": "グッドウッド", "name_en": "Goodwood", "direction": "右" }
+      ]
+    },
+    {
+      "group": "アイルランド",
+      "group_en": "Ireland",
+      "items": [
+        { "name": "レパーズタウン", "name_en": "Leopardstown", "direction": "左" }
+      ]
+    },
+    {
+      "group": "アメリカ",
+      "group_en": "United States",
+      "items": [
+        { "name": "チャーチルダウンズ", "name_en": "Churchill Downs", "direction": "左" },
+        { "name": "サンタアニタパーク", "name_en": "Santa Anita Park", "direction": "左" },
+        { "name": "デルマー", "name_en": "Del Mar", "direction": "左" },
+        { "name": "ベルモントパーク", "name_en": "Belmont Park", "direction": "左" },
+        { "name": "サラトガ", "name_en": "Saratoga", "direction": "左" },
+        { "name": "ピムリコ", "name_en": "Pimlico", "direction": "左" },
+        { "name": "ガルフストリーム", "name_en": "Gulfstream Park", "direction": "左" },
+        { "name": "キーンランド", "name_en": "Keeneland", "direction": "左" }
+      ]
+    },
+    {
+      "group": "オーストラリア",
+      "group_en": "Australia",
+      "items": [
+        { "name": "フレミントン", "name_en": "Flemington", "direction": "左" },
+        { "name": "コーフィールド", "name_en": "Caulfield", "direction": "左" },
+        { "name": "ムーニーバレー", "name_en": "Moonee Valley", "direction": "左" },
+        { "name": "ランドウィック", "name_en": "Randwick", "direction": "右" },
+        { "name": "ローズヒル", "name_en": "Rosehill", "direction": "右" }
+      ]
+    },
+    {
+      "group": "トルコ",
+      "group_en": "Turkey",
+      "items": [
+        { "name": "ヴェリフェディ", "name_en": "Veliefendi", "direction": "左" }
+      ]
+    }
+  ]
+}

@@ -1,120 +1,120 @@
-race_name,race_name_kana,race_name_en,race_grade,race_track,field_type,distance,direction,is_primary,note
-アルマクトゥームチャレンジ,あるまくとぅーむちゃれんじ,Al Maktoum Challenge,G1,メイダン,ダート,1900m,左,true,通常開催
-センテナリースプリントカップ,せんてなりーすぷりんとかっぷ,Centenary Sprint Cup,G1,シャティン,芝,1200m,右,true,通常開催
-スチュワーズカップ,すちゅわーずかっぷ,Stewards' Cup,G1,シャティン,芝,1600m,右,true,通常開催
-サウジダービー,さうじだーびー,The Saudi Derby,G3,アブドゥルアジーズ,ダート,1600m,左,true,通常開催
-リヤドダートスプリント,りやどだーとすぷりんと,Riyadh Dirt Sprint,G2,アブドゥルアジーズ,ダート,1200m,左,true,通常開催
-1351ターフスプリント,いちさんごーいちたーふすぷりんと,The 1351 Turf Sprint,G2,アブドゥルアジーズ,芝,1351m,左,true,通常開催
-ネオムターフカップ,ねおむたーふかっぷ,The Neom Turf Cup,G1,アブドゥルアジーズ,芝,2100m,左,true,通常開催
-レッドシーターフハンデキャップ,れっどしーたーふはんできゃっぷ,The Red Sea Turf,G2,アブドゥルアジーズ,芝,3000m,左,true,通常開催
-サウジカップ,さうじかっぷ,The Saudi Cup,G1,アブドゥルアジーズ,ダート,1800m,左,true,通常開催
-クイーンズシルバージュビリーカップ,くいーんずしるばーじゅびりーかっぷ,Queen's Silver Jubilee Cup,G1,シャティン,芝,1400m,右,true,通常開催
-香港ゴールドカップ,ほんこんごーるどかっぷ,Hong Kong Gold Cup,G1,シャティン,芝,2000m,右,true,通常開催
-ランヴェットステークス,らんゔぇっとすてーくす,Ranvet Stakes,G1,ローズヒルガーデンズ,芝,2000m,右,true,通常開催
-オーストラリアンカップ,おーすとらりあんかっぷ,Australian Cup,G1,フレミントン,芝,2000m,左,true,通常開催
-タンクレッドステークス,たんくれっどすてーくす,H. E. Tancred Stakes,G1,ローズヒルガーデンズ,芝,2400m,右,true,通常開催
-ゴドルフィンマイル,ごどるふぃんまいる,Godolphin Mile,G2,メイダン,ダート,1600m,左,true,通常開催
-ドバイゴールドカップ,どばいごーるどかっぷ,Dubai Gold Cup,G2,メイダン,芝,3200m,左,true,通常開催
-UAEダービー,ゆーえーいーだーびー,UAE Derby,G2,メイダン,ダート,1900m,左,true,通常開催
-アルクオーツスプリント,あるくおーつすぷりんと,Al Quoz Sprint,G1,メイダン,芝,1200m,直線,true,通常開催
-ドバイゴールデンシャヒーン,どばいごーるでんしゃひーん,Dubai Golden Shaheen,G1,メイダン,ダート,1200m,左,true,通常開催
-ドバイターフ,どばいたーふ,Dubai Turf,G1,メイダン,芝,1800m,左,true,通常開催
-ドバイシーマクラシック,どばいしーまくらしっく,Dubai Sheema Classic,G1,メイダン,芝,2410m,左,true,通常開催
-ドバイワールドカップ,どばいわーるどかっぷ,Dubai World Cup,G1,メイダン,ダート,2000m,左,true,通常開催
-TJスミスステークス,てぃーじぇいすみすすてーくす,T. J. Smith Stakes,G1,ランドウィック,芝,1200m,右,true,通常開催
-クイーンエリザベスステークス,くいーんえりざべすすてーくす,Queen Elizabeth Stakes,G1,ランドウィック,芝,2000m,右,true,通常開催
-チェアマンズスプリントプライズ,ちぇあまんずすぷりんとぷらいず,Chairman's Sprint Prize,G1,シャティン,芝,1200m,右,true,通常開催
-香港チャンピオンズマイル,ほんこんちゃんぴおんずまいる,Champions Mile,G1,シャティン,芝,1600m,右,true,通常開催
-クイーンエリザベス2世カップ,くいーんえりざべすにせいかっぷ,Queen Elizabeth II Cup,G1,シャティン,芝,2000m,右,true,通常開催
-ガネー賞,がねーしょう,Prix Ganay,G1,ロンシャン,芝,2100m,右,true,通常開催
-英2000ギニー,えいにせんぎにー,2000 Guineas Stakes,G1,ニューマーケット,芝,1600m,直線,true,通常開催
-ターフクラシックステークス,たーふくらしっくすてーくす,Turf Classic Stakes,G1,チャーチルダウンズ,芝,1800m,左,true,通常開催
-ケンタッキーダービー,けんたっきーだーびー,Kentucky Derby,G1,チャーチルダウンズ,ダート,2000m,左,true,通常開催
-英1000ギニー,えいせんぎにー,1000 Guineas Stakes,G1,ニューマーケット,芝,1600m,直線,true,通常開催
-仏2000ギニー,ふつにせんぎにー,Poule d'Essai des Poulains,G1,ロンシャン,芝,1600m,右,true,通常開催
-仏1000ギニー,ふつせんぎにー,Poule d'Essai des Pouliches,G1,ロンシャン,芝,1600m,右,true,通常開催
-ロッキンジステークス,ろっきんじすてーくす,Lockinge Stakes,G1,ニューベリー,芝,1600m,直線,true,通常開催
-プリークネスステークス,ぷりーくねすすてーくす,Preakness Stakes,G1,ローレルパーク,ダート,1900m,左,true,通常開催
-アガカーン4世賞,あがかーんよんせいしょう,Prix Aga Khan IV,G1,ロンシャン,芝,1850m,右,true,通常開催
-愛2000ギニー,あいにせんぎにー,"Irish 2,000 Guineas",G1,カラ,芝,1600m,右,true,通常開催
-チャンピオンズ&チャターカップ,ちゃんぴおんずあんどちゃたーかっぷ,Hong Kong Champions & Chater Cup,G1,シャティン,芝,2400m,右,true,通常開催
-タタソールズゴールドカップ,たたそーるずごーるどかっぷ,Gold Cup,G1,カラ,芝,2100m,右,true,通常開催
-愛1000ギニー,あいせんぎにー,"Irish 1,000 Guineas",G1,カラ,芝,1600m,右,true,通常開催
-仏ダービー,ふつだーびー,Prix du Jockey Club,G1,シャンティイ,芝,2100m,右,true,通常開催
-英オークス,えいおーくす,Oaks,G1,エプソム,芝,2410m,左,true,通常開催
-コロネーションカップ,ころねーしょんかっぷ,Coronation Cup Stakes,G1,エプソム,芝,2410m,左,true,通常開催
-英ダービー,えいだーびー,Derby,G1,エプソム,芝,2410m,左,true,通常開催
-マンハッタンステークス,まんはったんすてーくす,Manhattan Stakes,G1,サラトガ,芝,1900m,左,true,通常開催
-ベルモントステークス,べるもんとすてーくす,Belmont Stakes,G1,サラトガ,ダート,2000m,左,true,通常開催
-仏オークス,ふつおーくす,Prix de Diane,G1,シャンティイ,芝,2100m,右,true,通常開催
-クイーンアンステークス,くいーんあんすてーくす,Queen Anne Stakes,G1,アスコット,芝,1600m,直線,true,通常開催
-セントジェームズパレスステークス,せんとじぇーむずぱれすすてーくす,St. James's Palace Stakes,G1,アスコット,芝,1590m,右,true,通常開催
-プリンスオブウェールズステークス,ぷりんすおぶうぇーるずすてーくす,Prince Of Wales's Stakes,G1,アスコット,芝,1990m,右,true,通常開催
-アスコットゴールドカップ,あすこっとごーるどかっぷ,Gold Cup Stakes,G1,アスコット,芝,3990m,右,true,通常開催
-クイーンエリザベス2世ジュビリーステークス,くいーんえりざべすにせいじゅびりーすてーくす,Queen Elizabeth II Jubilee Stakes,G1,アスコット,芝,1200m,直線,true,通常開催
-プリティポリーステークス,ぷりてぃぽりーすてーくす,Pretty Polly Stakes,G1,カラ,芝,2000m,右,true,通常開催
-愛ダービー,あいだーびー,Irish Derby,G1,カラ,芝,2400m,右,true,通常開催
-エクリプスステークス,えくりぷすすてーくす,Eclipse Stakes,G1,サンダウン,芝,1990m,右,true,通常開催
-サンクルー大賞,さんくるーだいしょう,Grand Prix de Saint-Cloud,G1,サンクルー,芝,2400m,左,true,通常開催
-ジュライカップ,じゅらいかっぷ,July Cup Stakes,G1,ニューマーケット,芝,1200m,直線,true,通常開催
-パリ大賞,ぱりだいしょう,Grand Prix de Paris,G1,ロンシャン,芝,2400m,右,true,通常開催
-アイリッシュオークス,あいりっしゅおーくす,Irish Oaks,G1,カラ,芝,2400m,右,true,通常開催
-キングジョージ6世&クイーンエリザベスステークス,きんぐじょーじろくせいあんどくいーんえりざべすすてーくす,King George VI and Queen Elizabeth Stakes,G1,アスコット,芝,2390m,右,true,通常開催
-グッドウッドカップ,ぐっどうっどかっぷ,Goodwood Cup Stakes,G1,グッドウッド,芝,3200m,右,true,通常開催
-サセックスステークス,させっくすすてーくす,Sussex Stakes,G1,グッドウッド,芝,1600m,右,true,通常開催
-ナッソーステークス,なっそーすてーくす,Nassau Stakes,G1,グッドウッド,芝,1980m,右,true,通常開催
-アーリントンミリオン,あーりんとんみりおん,Arlington Million Stakes,G1,コロニアルダウンズ,芝,2000m,左,true,通常開催
-ホイットニーステークス,ほいっとにーすてーくす,Whitney Stakes,G1,サラトガ,ダート,1800m,左,true,通常開催
-ベルリン大賞,べるりんだいしょう,Grosser Preis von Berlin,G1,ホッペガルテン,芝,2400m,右,true,通常開催
-モーリスドゲスト賞,もーりすどげすとしょう,Prix Maurice de Gheest,G1,ドーヴィル,芝,1300m,直線,true,通常開催
-クリストフクレメントターフステークス,くりすとふくれめんとたーふすてーくす,Christophe Clement Turf Stakes,G1,サラトガ,芝,2400m,左,true,通常開催
-ジャックルマロワ賞,じゃっくるまろわしょう,Prix Jacques le Marois,G1,ドーヴィル,芝,1600m,直線,true,通常開催
-インターナショナルステークス,いんたーなしょなるすてーくす,International Stakes,G1,ヨーク,芝,2050m,左,true,通常開催
-ヨークシャーオークス,よーくしゃーおーくす,Yorkshire Oaks Stakes,G1,ヨーク,芝,2370m,左,true,通常開催
-パシフィッククラシックステークス,ぱしふぃっくくらしっくすてーくす,Pacific Classic Stakes,G1,デルマー,ダート,2000m,左,true,通常開催
-トラヴァーズステークス,とらゔぁーずすてーくす,Travers Stakes,G1,サラトガ,ダート,2000m,左,true,通常開催
-バーデン大賞,ばーでんだいしょう,Grosser Preis von Baden,G1,バーデンバーデン,芝,2400m,左,true,通常開催
-ムーランドロンシャン賞,むーらんどろんしゃんしょう,Prix du Moulin de Longchamp,G1,ロンシャン,芝,1600m,右,true,通常開催
-ヴェルメイユ賞,ゔぇるめいゆしょう,Prix Vermeille,G1,ロンシャン,芝,2400m,右,true,通常開催
-英セントレジャー,えいせんとれじゃー,St. Leger Stakes,G1,ドンカスター,芝,2910m,左,true,通常開催
-メイトロンステークス,めいとろんすてーくす,Matron Stakes,G1,レパーズタウン,芝,1600m,左,true,通常開催
-アイリッシュチャンピオンステークス,あいりっしゅちゃんぴおんすてーくす,Irish Champion Stakes,G1,レパーズタウン,芝,2000m,左,true,通常開催
-マカイビーディーヴァステークス,まかいびーでぃーゔぁすてーくす,Makybe Diva Stakes,G1,フレミントン,芝,1600m,左,true,通常開催
-フライングファイブステークス,ふらいんぐふぁいぶすてーくす,Flying Five Stakes,G1,カラ,芝,1000m,直線,true,通常開催
-愛セントレジャー,あいせんとれじゃー,Irish St. Leger,G1,カラ,芝,2800m,右,true,通常開催
-ジョッキークラブゴールドカップ,じょっきーくらぶごーるどかっぷ,Jockey Club Gold Cup Stakes,G1,ベルモントパーク,ダート,2000m,左,true,通常開催
-ジョーハーシュターフクラシック,じょーはーしゅたーふくらしっく,Joe Hirsch Turf Classic Stakes,G1,ベルモントパーク,芝,2400m,左,true,通常開催
-オイロパ賞,おいろぱしょう,Preis von Europa,G1,ケルン,芝,2400m,右,true,通常開催
-凱旋門賞,がいせんもんしょう,Prix de l'Arc de Triomphe,G1,ロンシャン,芝,2400m,右,true,通常開催
-オペラ賞,おぺらしょう,Prix de l'Opera,G1,ロンシャン,芝,2000m,右,true,通常開催
-フォレ賞,ふぉれしょう,Prix de la Foret,G1,ロンシャン,芝,1400m,右,true,通常開催
-コーフィールドカップ,こーふぃーるどかっぷ,Caulfield Cup,G1,コーフィールド,芝,2400m,左,true,通常開催
-ジエベレスト,じえべれすと,The Everest,G1,ランドウィック,芝,1200m,右,true,通常開催
-豪キングチャールズ3世ステークス,ごうきんぐちゃーるずさんせいすてーくす,King Charles III Stakes,G1,ランドウィック,芝,1600m,右,true,通常開催
-英チャンピオンズロングディスタンスカップ,えいちゃんぴおんずろんぐでぃすたんすかっぷ,British Champions Long Distance Cup Stakes,G1,アスコット,芝,3190m,右,true,通常開催
-英チャンピオンズスプリントステークス,えいちゃんぴおんずすぷりんとすてーくす,British Champions Sprint Stakes,G1,アスコット,芝,1200m,直線,true,通常開催
-英チャンピオンズフィリーズ&メアズステークス,えいちゃんぴおんずふぃりーずあんどめあずすてーくす,British Champions Fillies & Mares Stakes,G1,アスコット,芝,2390m,右,true,通常開催
-クイーンエリザベス2世ステークス,くいーんえりざべすにせいすてーくす,Queen Elizabeth II Stakes,G1,アスコット,芝,1600m,直線,true,通常開催
-チャンピオンステークス,ちゃんぴおんすてーくす,Champion Stakes,G1,アスコット,芝,1990m,右,true,通常開催
-コックスプレート,こっくすぷれーと,W. S. Cox Plate,G1,フレミントン,芝,2040m,左,true,通常開催
-ロワイヤルオーク賞,ろわいやるおーくしょう,Prix Royal-Oak,G1,サンクルー,芝,3100m,左,true,通常開催
-ブリーダーズカップダートマイル,ぶりーだーずかっぷだーとまいる,Breeders' Cup Dirt Mile,G1,キーンランド,ダート,1600m,左,true,通常開催
-ブリーダーズカップターフスプリント,ぶりーだーずかっぷたーふすぷりんと,Breeders' Cup Turf Sprint,G1,キーンランド,芝,1100m,左,true,通常開催
-ブリーダーズカップスプリント,ぶりーだーずかっぷすぷりんと,Breeders' Cup Sprint,G1,キーンランド,ダート,1200m,左,true,通常開催
-ブリーダーズカップフィリー&メアターフ,ぶりーだーずかっぷふぃりーあんどめあたーふ,Breeders' Cup Filly & Mare Turf,G1,キーンランド,芝,1900m,左,true,通常開催
-ブリーダーズカップフィリー&メアスプリント,ぶりーだーずかっぷふぃりーあんどめあずすぷりんと,Breeders' Cup Filly & Mare Sprint,G1,キーンランド,ダート,1400m,左,true,通常開催
-ブリーダーズカップマイル,ぶりーだーずかっぷまいる,Breeders' Cup Mile,G1,キーンランド,芝,1600m,左,true,通常開催
-ブリーダーズカップディスタフ,ぶりーだーずかっぷでぃすたふ,Breeders' Cup Distaff,G1,キーンランド,ダート,1800m,左,true,通常開催
-ブリーダーズカップターフ,ぶりーだーずかっぷたーふ,Breeders' Cup Turf,G1,キーンランド,芝,2400m,左,true,通常開催
-ブリーダーズカップクラシック,ぶりーだーずかっぷくらしっく,Breeders' Cup Classic,G1,キーンランド,ダート,2000m,左,true,通常開催
-メルボルンカップ,めるぼるんかっぷ,Melbourne Cup,G1,フレミントン,芝,3200m,左,true,通常開催
-チャンピオンズスプリント,ちゃんぴおんずすぷりんと,Champions Sprint,G1,フレミントン,芝,1200m,直線,true,通常開催
-豪チャンピオンズマイル,ごうちゃんぴおんずまいる,Champions Mile,G1,フレミントン,芝,1600m,左,true,通常開催
-チャンピオンズステークス,ちゃんぴおんずすてーくす,Champions Stakes,G1,フレミントン,芝,2000m,左,true,通常開催
-香港ヴァーズ,ほんこんゔぁーず,Hong Kong Vase,G1,シャティン,芝,2400m,右,true,通常開催
-香港スプリント,ほんこんすぷりんと,Hong Kong Sprint,G1,シャティン,芝,1200m,右,true,通常開催
-香港マイル,ほんこんまいる,Hong Kong Mile,G1,シャティン,芝,1600m,右,true,通常開催
-香港カップ,ほんこんかっぷ,Hong Kong Cup,G1,シャティン,芝,2000m,右,true,通常開催
-凱旋門賞,がいせんもんしょう,Prix de l'Arc de Triomphe,G1,シャンティイ,芝,2400m,右,false,シャンティイ代替開催（2016〜2017年）
-ブリーダーズカップクラシック,ぶりーだーずかっぷくらしく,Breeders' Cup Classic,G1,サンタアニタパーク,ダート,2000m,左,false,サンタアニタパーク開催（2019・2023年）
-ブリーダーズカップターフ,ぶりーだーずかっぷたーふ,Breeders' Cup Turf,G1,サンタアニタパーク,芝,2400m,左,false,サンタアニタパーク開催（2019・2023年）
+race_id,race_name,race_name_kana,race_name_en,race_grade,race_track,field_type,distance,direction,is_primary,note
+overseas_al_maktoum_challenge,アルマクトゥームチャレンジ,あるまくとぅーむちゃれんじ,Al Maktoum Challenge,G1,メイダン,ダート,1900m,左,true,通常開催
+overseas_centenary_sprint_cup,センテナリースプリントカップ,せんてなりーすぷりんとかっぷ,Centenary Sprint Cup,G1,シャティン,芝,1200m,右,true,通常開催
+overseas_stewards_cup,スチュワーズカップ,すちゅわーずかっぷ,Stewards' Cup,G1,シャティン,芝,1600m,右,true,通常開催
+overseas_the_saudi_derby,サウジダービー,さうじだーびー,The Saudi Derby,G3,アブドゥルアジーズ,ダート,1600m,左,true,通常開催
+overseas_riyadh_dirt_sprint,リヤドダートスプリント,りやどだーとすぷりんと,Riyadh Dirt Sprint,G2,アブドゥルアジーズ,ダート,1200m,左,true,通常開催
+overseas_the_1351_turf_sprint,1351ターフスプリント,いちさんごーいちたーふすぷりんと,The 1351 Turf Sprint,G2,アブドゥルアジーズ,芝,1351m,左,true,通常開催
+overseas_the_neom_turf_cup,ネオムターフカップ,ねおむたーふかっぷ,The Neom Turf Cup,G1,アブドゥルアジーズ,芝,2100m,左,true,通常開催
+overseas_the_red_sea_turf,レッドシーターフハンデキャップ,れっどしーたーふはんできゃっぷ,The Red Sea Turf,G2,アブドゥルアジーズ,芝,3000m,左,true,通常開催
+overseas_the_saudi_cup,サウジカップ,さうじかっぷ,The Saudi Cup,G1,アブドゥルアジーズ,ダート,1800m,左,true,通常開催
+overseas_queens_silver_jubilee_cup,クイーンズシルバージュビリーカップ,くいーんずしるばーじゅびりーかっぷ,Queen's Silver Jubilee Cup,G1,シャティン,芝,1400m,右,true,通常開催
+overseas_hong_kong_gold_cup,香港ゴールドカップ,ほんこんごーるどかっぷ,Hong Kong Gold Cup,G1,シャティン,芝,2000m,右,true,通常開催
+overseas_ranvet_stakes,ランヴェットステークス,らんゔぇっとすてーくす,Ranvet Stakes,G1,ローズヒルガーデンズ,芝,2000m,右,true,通常開催
+overseas_australian_cup,オーストラリアンカップ,おーすとらりあんかっぷ,Australian Cup,G1,フレミントン,芝,2000m,左,true,通常開催
+overseas_h_e_tancred_stakes,タンクレッドステークス,たんくれっどすてーくす,H. E. Tancred Stakes,G1,ローズヒルガーデンズ,芝,2400m,右,true,通常開催
+overseas_godolphin_mile,ゴドルフィンマイル,ごどるふぃんまいる,Godolphin Mile,G2,メイダン,ダート,1600m,左,true,通常開催
+overseas_dubai_gold_cup,ドバイゴールドカップ,どばいごーるどかっぷ,Dubai Gold Cup,G2,メイダン,芝,3200m,左,true,通常開催
+overseas_uae_derby,UAEダービー,ゆーえーいーだーびー,UAE Derby,G2,メイダン,ダート,1900m,左,true,通常開催
+overseas_al_quoz_sprint,アルクオーツスプリント,あるくおーつすぷりんと,Al Quoz Sprint,G1,メイダン,芝,1200m,直線,true,通常開催
+overseas_dubai_golden_shaheen,ドバイゴールデンシャヒーン,どばいごーるでんしゃひーん,Dubai Golden Shaheen,G1,メイダン,ダート,1200m,左,true,通常開催
+overseas_dubai_turf,ドバイターフ,どばいたーふ,Dubai Turf,G1,メイダン,芝,1800m,左,true,通常開催
+overseas_dubai_sheema_classic,ドバイシーマクラシック,どばいしーまくらしっく,Dubai Sheema Classic,G1,メイダン,芝,2410m,左,true,通常開催
+overseas_dubai_world_cup,ドバイワールドカップ,どばいわーるどかっぷ,Dubai World Cup,G1,メイダン,ダート,2000m,左,true,通常開催
+overseas_t_j_smith_stakes,TJスミスステークス,てぃーじぇいすみすすてーくす,T. J. Smith Stakes,G1,ランドウィック,芝,1200m,右,true,通常開催
+overseas_queen_elizabeth_stakes,クイーンエリザベスステークス,くいーんえりざべすすてーくす,Queen Elizabeth Stakes,G1,ランドウィック,芝,2000m,右,true,通常開催
+overseas_chairmans_sprint_prize,チェアマンズスプリントプライズ,ちぇあまんずすぷりんとぷらいず,Chairman's Sprint Prize,G1,シャティン,芝,1200m,右,true,通常開催
+overseas_champions_mile,香港チャンピオンズマイル,ほんこんちゃんぴおんずまいる,Champions Mile,G1,シャティン,芝,1600m,右,true,通常開催
+overseas_queen_elizabeth_ii_cup,クイーンエリザベス2世カップ,くいーんえりざべすにせいかっぷ,Queen Elizabeth II Cup,G1,シャティン,芝,2000m,右,true,通常開催
+overseas_prix_ganay,ガネー賞,がねーしょう,Prix Ganay,G1,ロンシャン,芝,2100m,右,true,通常開催
+overseas_2000_guineas_stakes,英2000ギニー,えいにせんぎにー,2000 Guineas Stakes,G1,ニューマーケット,芝,1600m,直線,true,通常開催
+overseas_turf_classic_stakes,ターフクラシックステークス,たーふくらしっくすてーくす,Turf Classic Stakes,G1,チャーチルダウンズ,芝,1800m,左,true,通常開催
+overseas_kentucky_derby,ケンタッキーダービー,けんたっきーだーびー,Kentucky Derby,G1,チャーチルダウンズ,ダート,2000m,左,true,通常開催
+overseas_1000_guineas_stakes,英1000ギニー,えいせんぎにー,1000 Guineas Stakes,G1,ニューマーケット,芝,1600m,直線,true,通常開催
+overseas_poule_dessai_des_poulains,仏2000ギニー,ふつにせんぎにー,Poule d'Essai des Poulains,G1,ロンシャン,芝,1600m,右,true,通常開催
+overseas_poule_dessai_des_pouliches,仏1000ギニー,ふつせんぎにー,Poule d'Essai des Pouliches,G1,ロンシャン,芝,1600m,右,true,通常開催
+overseas_lockinge_stakes,ロッキンジステークス,ろっきんじすてーくす,Lockinge Stakes,G1,ニューベリー,芝,1600m,直線,true,通常開催
+overseas_preakness_stakes,プリークネスステークス,ぷりーくねすすてーくす,Preakness Stakes,G1,ローレルパーク,ダート,1900m,左,true,通常開催
+overseas_prix_aga_khan_iv,アガカーン4世賞,あがかーんよんせいしょう,Prix Aga Khan IV,G1,ロンシャン,芝,1850m,右,true,通常開催
+overseas_irish_2_000_guineas,愛2000ギニー,あいにせんぎにー,"Irish 2,000 Guineas",G1,カラ,芝,1600m,右,true,通常開催
+overseas_hong_kong_champions_and_chater_cup,チャンピオンズ&チャターカップ,ちゃんぴおんずあんどちゃたーかっぷ,Hong Kong Champions & Chater Cup,G1,シャティン,芝,2400m,右,true,通常開催
+overseas_gold_cup,タタソールズゴールドカップ,たたそーるずごーるどかっぷ,Gold Cup,G1,カラ,芝,2100m,右,true,通常開催
+overseas_irish_1_000_guineas,愛1000ギニー,あいせんぎにー,"Irish 1,000 Guineas",G1,カラ,芝,1600m,右,true,通常開催
+overseas_prix_du_jockey_club,仏ダービー,ふつだーびー,Prix du Jockey Club,G1,シャンティイ,芝,2100m,右,true,通常開催
+overseas_oaks,英オークス,えいおーくす,Oaks,G1,エプソム,芝,2410m,左,true,通常開催
+overseas_coronation_cup_stakes,コロネーションカップ,ころねーしょんかっぷ,Coronation Cup Stakes,G1,エプソム,芝,2410m,左,true,通常開催
+overseas_derby,英ダービー,えいだーびー,Derby,G1,エプソム,芝,2410m,左,true,通常開催
+overseas_manhattan_stakes,マンハッタンステークス,まんはったんすてーくす,Manhattan Stakes,G1,サラトガ,芝,1900m,左,true,通常開催
+overseas_belmont_stakes,ベルモントステークス,べるもんとすてーくす,Belmont Stakes,G1,サラトガ,ダート,2000m,左,true,通常開催
+overseas_prix_de_diane,仏オークス,ふつおーくす,Prix de Diane,G1,シャンティイ,芝,2100m,右,true,通常開催
+overseas_queen_anne_stakes,クイーンアンステークス,くいーんあんすてーくす,Queen Anne Stakes,G1,アスコット,芝,1600m,直線,true,通常開催
+overseas_st_jamess_palace_stakes,セントジェームズパレスステークス,せんとじぇーむずぱれすすてーくす,St. James's Palace Stakes,G1,アスコット,芝,1590m,右,true,通常開催
+overseas_prince_of_waless_stakes,プリンスオブウェールズステークス,ぷりんすおぶうぇーるずすてーくす,Prince Of Wales's Stakes,G1,アスコット,芝,1990m,右,true,通常開催
+overseas_gold_cup_stakes,アスコットゴールドカップ,あすこっとごーるどかっぷ,Gold Cup Stakes,G1,アスコット,芝,3990m,右,true,通常開催
+overseas_queen_elizabeth_ii_jubilee_stakes,クイーンエリザベス2世ジュビリーステークス,くいーんえりざべすにせいじゅびりーすてーくす,Queen Elizabeth II Jubilee Stakes,G1,アスコット,芝,1200m,直線,true,通常開催
+overseas_pretty_polly_stakes,プリティポリーステークス,ぷりてぃぽりーすてーくす,Pretty Polly Stakes,G1,カラ,芝,2000m,右,true,通常開催
+overseas_irish_derby,愛ダービー,あいだーびー,Irish Derby,G1,カラ,芝,2400m,右,true,通常開催
+overseas_eclipse_stakes,エクリプスステークス,えくりぷすすてーくす,Eclipse Stakes,G1,サンダウン,芝,1990m,右,true,通常開催
+overseas_grand_prix_de_saint_cloud,サンクルー大賞,さんくるーだいしょう,Grand Prix de Saint-Cloud,G1,サンクルー,芝,2400m,左,true,通常開催
+overseas_july_cup_stakes,ジュライカップ,じゅらいかっぷ,July Cup Stakes,G1,ニューマーケット,芝,1200m,直線,true,通常開催
+overseas_grand_prix_de_paris,パリ大賞,ぱりだいしょう,Grand Prix de Paris,G1,ロンシャン,芝,2400m,右,true,通常開催
+overseas_irish_oaks,アイリッシュオークス,あいりっしゅおーくす,Irish Oaks,G1,カラ,芝,2400m,右,true,通常開催
+overseas_king_george_vi_and_queen_elizabeth_stakes,キングジョージ6世&クイーンエリザベスステークス,きんぐじょーじろくせいあんどくいーんえりざべすすてーくす,King George VI and Queen Elizabeth Stakes,G1,アスコット,芝,2390m,右,true,通常開催
+overseas_goodwood_cup_stakes,グッドウッドカップ,ぐっどうっどかっぷ,Goodwood Cup Stakes,G1,グッドウッド,芝,3200m,右,true,通常開催
+overseas_sussex_stakes,サセックスステークス,させっくすすてーくす,Sussex Stakes,G1,グッドウッド,芝,1600m,右,true,通常開催
+overseas_nassau_stakes,ナッソーステークス,なっそーすてーくす,Nassau Stakes,G1,グッドウッド,芝,1980m,右,true,通常開催
+overseas_arlington_million_stakes,アーリントンミリオン,あーりんとんみりおん,Arlington Million Stakes,G1,コロニアルダウンズ,芝,2000m,左,true,通常開催
+overseas_whitney_stakes,ホイットニーステークス,ほいっとにーすてーくす,Whitney Stakes,G1,サラトガ,ダート,1800m,左,true,通常開催
+overseas_grosser_preis_von_berlin,ベルリン大賞,べるりんだいしょう,Grosser Preis von Berlin,G1,ホッペガルテン,芝,2400m,右,true,通常開催
+overseas_prix_maurice_de_gheest,モーリスドゲスト賞,もーりすどげすとしょう,Prix Maurice de Gheest,G1,ドーヴィル,芝,1300m,直線,true,通常開催
+overseas_christophe_clement_turf_stakes,クリストフクレメントターフステークス,くりすとふくれめんとたーふすてーくす,Christophe Clement Turf Stakes,G1,サラトガ,芝,2400m,左,true,通常開催
+overseas_prix_jacques_le_marois,ジャックルマロワ賞,じゃっくるまろわしょう,Prix Jacques le Marois,G1,ドーヴィル,芝,1600m,直線,true,通常開催
+overseas_international_stakes,インターナショナルステークス,いんたーなしょなるすてーくす,International Stakes,G1,ヨーク,芝,2050m,左,true,通常開催
+overseas_yorkshire_oaks_stakes,ヨークシャーオークス,よーくしゃーおーくす,Yorkshire Oaks Stakes,G1,ヨーク,芝,2370m,左,true,通常開催
+overseas_pacific_classic_stakes,パシフィッククラシックステークス,ぱしふぃっくくらしっくすてーくす,Pacific Classic Stakes,G1,デルマー,ダート,2000m,左,true,通常開催
+overseas_travers_stakes,トラヴァーズステークス,とらゔぁーずすてーくす,Travers Stakes,G1,サラトガ,ダート,2000m,左,true,通常開催
+overseas_grosser_preis_von_baden,バーデン大賞,ばーでんだいしょう,Grosser Preis von Baden,G1,バーデンバーデン,芝,2400m,左,true,通常開催
+overseas_prix_du_moulin_de_longchamp,ムーランドロンシャン賞,むーらんどろんしゃんしょう,Prix du Moulin de Longchamp,G1,ロンシャン,芝,1600m,右,true,通常開催
+overseas_prix_vermeille,ヴェルメイユ賞,ゔぇるめいゆしょう,Prix Vermeille,G1,ロンシャン,芝,2400m,右,true,通常開催
+overseas_st_leger_stakes,英セントレジャー,えいせんとれじゃー,St. Leger Stakes,G1,ドンカスター,芝,2910m,左,true,通常開催
+overseas_matron_stakes,メイトロンステークス,めいとろんすてーくす,Matron Stakes,G1,レパーズタウン,芝,1600m,左,true,通常開催
+overseas_irish_champion_stakes,アイリッシュチャンピオンステークス,あいりっしゅちゃんぴおんすてーくす,Irish Champion Stakes,G1,レパーズタウン,芝,2000m,左,true,通常開催
+overseas_makybe_diva_stakes,マカイビーディーヴァステークス,まかいびーでぃーゔぁすてーくす,Makybe Diva Stakes,G1,フレミントン,芝,1600m,左,true,通常開催
+overseas_flying_five_stakes,フライングファイブステークス,ふらいんぐふぁいぶすてーくす,Flying Five Stakes,G1,カラ,芝,1000m,直線,true,通常開催
+overseas_irish_st_leger,愛セントレジャー,あいせんとれじゃー,Irish St. Leger,G1,カラ,芝,2800m,右,true,通常開催
+overseas_jockey_club_gold_cup_stakes,ジョッキークラブゴールドカップ,じょっきーくらぶごーるどかっぷ,Jockey Club Gold Cup Stakes,G1,ベルモントパーク,ダート,2000m,左,true,通常開催
+overseas_joe_hirsch_turf_classic_stakes,ジョーハーシュターフクラシック,じょーはーしゅたーふくらしっく,Joe Hirsch Turf Classic Stakes,G1,ベルモントパーク,芝,2400m,左,true,通常開催
+overseas_preis_von_europa,オイロパ賞,おいろぱしょう,Preis von Europa,G1,ケルン,芝,2400m,右,true,通常開催
+overseas_prix_de_larc_de_triomphe,凱旋門賞,がいせんもんしょう,Prix de l'Arc de Triomphe,G1,ロンシャン,芝,2400m,右,true,通常開催
+overseas_prix_de_lopera,オペラ賞,おぺらしょう,Prix de l'Opera,G1,ロンシャン,芝,2000m,右,true,通常開催
+overseas_prix_de_la_foret,フォレ賞,ふぉれしょう,Prix de la Foret,G1,ロンシャン,芝,1400m,右,true,通常開催
+overseas_caulfield_cup,コーフィールドカップ,こーふぃーるどかっぷ,Caulfield Cup,G1,コーフィールド,芝,2400m,左,true,通常開催
+overseas_the_everest,ジエベレスト,じえべれすと,The Everest,G1,ランドウィック,芝,1200m,右,true,通常開催
+overseas_king_charles_iii_stakes,豪キングチャールズ3世ステークス,ごうきんぐちゃーるずさんせいすてーくす,King Charles III Stakes,G1,ランドウィック,芝,1600m,右,true,通常開催
+overseas_british_champions_long_distance_cup_stakes,英チャンピオンズロングディスタンスカップ,えいちゃんぴおんずろんぐでぃすたんすかっぷ,British Champions Long Distance Cup Stakes,G1,アスコット,芝,3190m,右,true,通常開催
+overseas_british_champions_sprint_stakes,英チャンピオンズスプリントステークス,えいちゃんぴおんずすぷりんとすてーくす,British Champions Sprint Stakes,G1,アスコット,芝,1200m,直線,true,通常開催
+overseas_british_champions_fillies_and_mares_stakes,英チャンピオンズフィリーズ&メアズステークス,えいちゃんぴおんずふぃりーずあんどめあずすてーくす,British Champions Fillies & Mares Stakes,G1,アスコット,芝,2390m,右,true,通常開催
+overseas_queen_elizabeth_ii_stakes,クイーンエリザベス2世ステークス,くいーんえりざべすにせいすてーくす,Queen Elizabeth II Stakes,G1,アスコット,芝,1600m,直線,true,通常開催
+overseas_champion_stakes,チャンピオンステークス,ちゃんぴおんすてーくす,Champion Stakes,G1,アスコット,芝,1990m,右,true,通常開催
+overseas_w_s_cox_plate,コックスプレート,こっくすぷれーと,W. S. Cox Plate,G1,フレミントン,芝,2040m,左,true,通常開催
+overseas_prix_royal_oak,ロワイヤルオーク賞,ろわいやるおーくしょう,Prix Royal-Oak,G1,サンクルー,芝,3100m,左,true,通常開催
+overseas_breeders_cup_dirt_mile,ブリーダーズカップダートマイル,ぶりーだーずかっぷだーとまいる,Breeders' Cup Dirt Mile,G1,キーンランド,ダート,1600m,左,true,通常開催
+overseas_breeders_cup_turf_sprint,ブリーダーズカップターフスプリント,ぶりーだーずかっぷたーふすぷりんと,Breeders' Cup Turf Sprint,G1,キーンランド,芝,1100m,左,true,通常開催
+overseas_breeders_cup_sprint,ブリーダーズカップスプリント,ぶりーだーずかっぷすぷりんと,Breeders' Cup Sprint,G1,キーンランド,ダート,1200m,左,true,通常開催
+overseas_breeders_cup_filly_and_mare_turf,ブリーダーズカップフィリー&メアターフ,ぶりーだーずかっぷふぃりーあんどめあたーふ,Breeders' Cup Filly & Mare Turf,G1,キーンランド,芝,1900m,左,true,通常開催
+overseas_breeders_cup_filly_and_mare_sprint,ブリーダーズカップフィリー&メアスプリント,ぶりーだーずかっぷふぃりーあんどめあずすぷりんと,Breeders' Cup Filly & Mare Sprint,G1,キーンランド,ダート,1400m,左,true,通常開催
+overseas_breeders_cup_mile,ブリーダーズカップマイル,ぶりーだーずかっぷまいる,Breeders' Cup Mile,G1,キーンランド,芝,1600m,左,true,通常開催
+overseas_breeders_cup_distaff,ブリーダーズカップディスタフ,ぶりーだーずかっぷでぃすたふ,Breeders' Cup Distaff,G1,キーンランド,ダート,1800m,左,true,通常開催
+overseas_breeders_cup_turf,ブリーダーズカップターフ,ぶりーだーずかっぷたーふ,Breeders' Cup Turf,G1,キーンランド,芝,2400m,左,true,通常開催
+overseas_breeders_cup_classic,ブリーダーズカップクラシック,ぶりーだーずかっぷくらしっく,Breeders' Cup Classic,G1,キーンランド,ダート,2000m,左,true,通常開催
+overseas_melbourne_cup,メルボルンカップ,めるぼるんかっぷ,Melbourne Cup,G1,フレミントン,芝,3200m,左,true,通常開催
+overseas_champions_sprint,チャンピオンズスプリント,ちゃんぴおんずすぷりんと,Champions Sprint,G1,フレミントン,芝,1200m,直線,true,通常開催
+overseas_flemington_champions_mile,豪チャンピオンズマイル,ごうちゃんぴおんずまいる,Champions Mile,G1,フレミントン,芝,1600m,左,true,通常開催
+overseas_champions_stakes,チャンピオンズステークス,ちゃんぴおんずすてーくす,Champions Stakes,G1,フレミントン,芝,2000m,左,true,通常開催
+overseas_hong_kong_vase,香港ヴァーズ,ほんこんゔぁーず,Hong Kong Vase,G1,シャティン,芝,2400m,右,true,通常開催
+overseas_hong_kong_sprint,香港スプリント,ほんこんすぷりんと,Hong Kong Sprint,G1,シャティン,芝,1200m,右,true,通常開催
+overseas_hong_kong_mile,香港マイル,ほんこんまいる,Hong Kong Mile,G1,シャティン,芝,1600m,右,true,通常開催
+overseas_hong_kong_cup,香港カップ,ほんこんかっぷ,Hong Kong Cup,G1,シャティン,芝,2000m,右,true,通常開催
+overseas_prix_de_larc_de_triomphe,凱旋門賞,がいせんもんしょう,Prix de l'Arc de Triomphe,G1,シャンティイ,芝,2400m,右,false,シャンティイ代替開催（2016〜2017年）
+overseas_breeders_cup_classic,ブリーダーズカップクラシック,ぶりーだーずかっぷくらしく,Breeders' Cup Classic,G1,サンタアニタパーク,ダート,2000m,左,false,サンタアニタパーク開催（2019・2023年）
+overseas_breeders_cup_turf,ブリーダーズカップターフ,ぶりーだーずかっぷたーふ,Breeders' Cup Turf,G1,サンタアニタパーク,芝,2400m,左,false,サンタアニタパーク開催（2019・2023年）

@@ -9,10 +9,418 @@ document.addEventListener('DOMContentLoaded', () => {
     canvas.width = CANVAS_WIDTH;
     canvas.height = CANVAS_HEIGHT;
 
+    const LANG_STORAGE_KEY = 'uma_title_lang';
+    const DEFAULT_RACE_NAME_BY_LANG = { ja: '東京優駿', en: 'Tokyo Yushun' };
+
+    function detectInitialLanguage() {
+        try {
+            if (typeof localStorage !== 'undefined') {
+                const savedLang = localStorage.getItem(LANG_STORAGE_KEY);
+                if (savedLang === 'ja' || savedLang === 'en') {
+                    return savedLang;
+                }
+            }
+        } catch (e) { }
+
+        const browserLang = (
+            typeof navigator !== 'undefined' &&
+            Array.isArray(navigator.languages) &&
+            navigator.languages.length > 0
+                ? navigator.languages[0]
+                : (typeof navigator !== 'undefined' ? navigator.language : '')
+        ) || 'ja';
+
+        return String(browserLang).toLowerCase().startsWith('ja') ? 'ja' : 'en';
+    }
+
+    let currentLang = detectInitialLanguage();
+    let hasUserEditedLine1 = false;
+
+    const I18N_TEXT = {
+        ja: {
+            pageTitle: 'ウマ娘 劇場版レース名メーカー',
+            langSwitcherAria: '言語切替',
+            changelog: '更新履歴',
+            creditLink: '作った人: <strong>@nyaftama</strong>',
+            mainTitleHtml: '劇場版レース名メーカー<br><span class="sub-title">「新時代の扉」風 画像作成ツール</span>',
+            toolHyperRecovery: 'なんでも超回復メーカー',
+            toolOshiBaken: '推しバ券メーカー',
+            toolViewAll: 'すべて見る',
+            cardSettingsTitle: '画像とテキストの設定',
+            dropzoneText: '背景画像を選択またはドラッグ＆ドロップ',
+            dropzoneSubtext: 'クリップボードからの貼り付け（Ctrl+V / Cmd+V）にも対応',
+            privacyNoteHtml: '画像はブラウザー内で処理されます。<br>サーバー等へアップロードされることはありません。',
+            pasteImgBtn: '画像を貼り付け',
+            resetImgBtn: '画像をリセット',
+            raceNameLabel: 'レース名',
+            raceNamePlaceholder: '例: 東京優駿 / 皐月賞 / ジャパンカップ',
+            clearInputAria: '入力をクリア',
+            variantPanelDefaultTitle: '表記・開催条件の切替',
+            closeVariantPanelAria: '切替パネルを閉じる',
+            variantNotationLabel: '表記',
+            variantNotationAria: 'レース名の表記切替',
+            variantEditionLabel: '開催',
+            variantEditionAria: '開催条件の切替',
+            presetsHelpNote: '入力候補やプリセットを選択すると、自動的に対応するレース情報がセットされます。任意のレース名の入力も可能です。',
+            raceDetailsLabel: 'レース情報',
+            detailCourseLabel: 'レース場',
+            detailFieldTypeLabel: 'コース',
+            detailDirectionLabel: '回り',
+            detailDistLabel: '距離',
+            detailWeatherLabel: '天候',
+            detailConditionLabel: 'バ場状態',
+            showCourseTitle: 'レース場を表示',
+            showFieldTypeTitle: 'コースを表示',
+            showDirectionTitle: '回りを表示',
+            showDistTitle: '距離を表示',
+            showWeatherTitle: '天候を表示',
+            showConditionTitle: 'バ場状態を表示',
+            customShortcut: 'カスタム',
+            moistureShortcut: 'バ場水分',
+            courseInputPlaceholder: 'レース場名',
+            fieldTypeInputPlaceholder: 'コース',
+            distInputPlaceholder: '例: 2400',
+            conditionInputPlaceholder: '例: 1.5',
+            max10Chars: '10文字まで',
+            max10CharsExceeded: '10文字まで（文字数超過）',
+            customOptionLabel: 'カスタム...',
+            moistureOptionLabel: 'バ場水分...',
+            previewTitle: 'プレビュー',
+            letterboxTitle: '上下に黒帯を追加',
+            letterboxLabel: '黒帯を追加',
+            brightenTitle: '背景画像を少し明るく調整',
+            brightenLabel: '明るさ調整',
+            dragMoveText: '文字を移動',
+            dragMoveImage: '画像を移動',
+            rotateLeftBtn: '左回転',
+            rotateRightBtn: '右回転',
+            canvasLockTitle: 'キャンバスの操作をロック / 解除',
+            canvasLockLabel: 'ロック',
+            redrawBtn: '再描画',
+            resetBtn: '設定をリセット',
+            advancedSettingsSummary: '詳細設定（文字サイズ・位置・画像拡大率・明るさ）',
+            textSizeLine1Label: '文字サイズ (1行目)',
+            textSizeLine2Label: '文字サイズ (2行目)',
+            posYLabel: '文字の上下位置 (Y)',
+            posXLabel: '文字の左右位置 (X)',
+            imgScaleLabel: '画像の拡大率',
+            imgBrightnessLabel: '画像の明るさ',
+            generateBtn: '静止画を生成',
+            generateGifBtn: 'GIFアニメを生成',
+            footerDisclaimer: '※当ツールは「ウマ娘 プリティーダービー」の非公式ツールです。',
+            modalImageReadyTitle: 'レース名画像が完成しました！',
+            modalSaveDescHtml: '画像を長押し（または右クリック）でデバイスに保存できます。<br><span style="color: var(--primary-hover, #1b5e20); font-weight: bold;">X（Twitter）でシェアする際は、保存した画像を添付してください。</span>',
+            modalImageAlt: 'レース名カット画像',
+            downloadBtn: 'ダウンロード',
+            shareOnXBtn: 'Xでシェア',
+            closeBtn: '閉じる',
+            modalGifGeneratingTitle: 'GIFアニメを生成中...',
+            modalGifDoneTitle: 'GIFアニメが完成しました！',
+            modalGifWaitDesc: 'しばらくお待ちください',
+            modalGifAlt: 'GIFアニメプレビュー',
+            charCount: (len) => `${len}/50文字`,
+            errGeneric: 'エラーが発生しました',
+            errEmoji: '絵文字は使用できません',
+            errObstaclePrompt: 'コースを「障害」に変更してください',
+            errObstacleBtn: '（変更する）',
+            variantPanelTitleWithRace: (name) => `${name} の表記・開催条件を切替`,
+            editionStandard: '通常',
+            editionUma: 'ウマ娘',
+            metaMoreNotations: (n) => `他${n}表記`,
+            metaMoreEditions: (n) => `他${n}開催`,
+            metaSeparator: '・',
+            overseasBadgePrefix: '海外',
+            toastSelectImage: '画像ファイルを選択してください',
+            toastImageLoaded: '画像を読み込みました',
+            toastConvertingHeic: 'HEIC画像を変換中...',
+            toastHeicUnsupported: 'HEIC画像の変換に対応していません。JPEG/PNG画像をご利用ください',
+            toastHeicUnsupportedTry: 'HEIC画像の変換に対応していません。JPEG/PNG形式をお試しください',
+            toastImageLoadFailed: '画像の読み込みに失敗しました',
+            toastClipboardReadUnsupported: 'お使いのブラウザはクリップボードの読み取りに対応していません',
+            toastClipboardNoImage: 'クリップボードに画像が見つかりませんでした',
+            toastClipboardReadFailed: 'クリップボードの画像読み取りに失敗しました（権限が必要です）',
+            toastNoImageToRotate: '回転する画像が選択されていません',
+            toastImageRotated: (deg) => `画像を ${deg}° 回転しました`,
+            toastImageReset: '選択中の画像をリセットしました',
+            toastCanvasRedrawn: 'キャンバスを再描画しました',
+            toastCanvasLocked: 'キャンバス操作をロックしました',
+            toastCanvasUnlocked: 'キャンバス操作のロックを解除しました',
+            toastSettingsReset: '設定をリセットしました',
+            toastImageDownloaded: '画像をダウンロードしました',
+            toastImageCopyFailed: '画像のコピーに失敗しました',
+            toastImageCopied: '画像をクリップボードにコピーしました',
+            toastClipboardCopyUnsupported: 'クリップボードへのコピーに対応していません',
+            toastEnterRaceName: '1行目のレース名を入力してください',
+            toastGifLibLoadFailed: 'GIFライブラリの読み込みに失敗しました',
+            toastGifWorkerLoadFailed: 'ワーカーの読み込みに失敗しました。ネットワーク接続を確認してください',
+            toastGifGenFailed: 'GIF生成に失敗しました',
+            toastGifDownloaded: 'GIFアニメをダウンロードしました',
+            tweetStatic: (name) => `「${name}」のレース名カットを作成しました！\n#ウマ娘 #劇場版レース名メーカー\n`,
+            tweetGif: (name) => `「${name}」のレース名カットGIFを作成しました！\n#ウマ娘 #劇場版レース名メーカー\n`
+        },
+        en: {
+            pageTitle: 'Umamusume Movie Race Title Cut Maker',
+            langSwitcherAria: 'Language Switcher',
+            changelog: 'Changelog',
+            creditLink: 'Created by: <strong>@nyaftama</strong>',
+            mainTitleHtml: 'Umamusume Movie Race Title Cut Maker<br><span class="sub-title">"Beginning of a New Era" Style Image Generator</span>',
+            toolHyperRecovery: 'Hyper Recovery Banner Maker',
+            toolOshiBaken: 'Oshi-baken Maker',
+            toolViewAll: 'View All',
+            cardSettingsTitle: 'Image & Text Settings',
+            dropzoneText: 'Select a background image or drag & drop',
+            dropzoneSubtext: 'Also supports pasting from clipboard (Ctrl+V / Cmd+V)',
+            privacyNoteHtml: 'Images are processed locally in your browser.<br>They are never uploaded to any server.',
+            pasteImgBtn: 'Paste Image',
+            resetImgBtn: 'Reset Image',
+            raceNameLabel: 'Race Name',
+            raceNamePlaceholder: 'e.g. Tokyo Yushun / Satsuki Sho / Japan Cup',
+            clearInputAria: 'Clear input',
+            variantPanelDefaultTitle: 'Switch Name / Edition',
+            closeVariantPanelAria: 'Close switcher panel',
+            variantNotationLabel: 'Name',
+            variantNotationAria: 'Switch race name notation',
+            variantEditionLabel: 'Edition',
+            variantEditionAria: 'Switch race edition',
+            presetsHelpNote: 'Selecting a suggestion or preset automatically fills the matching race details. You can also type any custom race name.',
+            raceDetailsLabel: 'Race Details',
+            detailCourseLabel: 'Racecourse',
+            detailFieldTypeLabel: 'Surface',
+            detailDirectionLabel: 'Direction',
+            detailDistLabel: 'Distance',
+            detailWeatherLabel: 'Weather',
+            detailConditionLabel: 'Track Cond.',
+            showCourseTitle: 'Show racecourse',
+            showFieldTypeTitle: 'Show surface',
+            showDirectionTitle: 'Show direction',
+            showDistTitle: 'Show distance',
+            showWeatherTitle: 'Show weather',
+            showConditionTitle: 'Show track condition',
+            customShortcut: 'Custom',
+            moistureShortcut: 'Moisture',
+            courseInputPlaceholder: 'Racecourse name',
+            fieldTypeInputPlaceholder: 'Surface',
+            distInputPlaceholder: 'e.g. 2400',
+            conditionInputPlaceholder: 'e.g. 1.5',
+            max10Chars: 'Up to 10 chars',
+            max10CharsExceeded: 'Up to 10 chars (limit exceeded)',
+            customOptionLabel: 'Custom...',
+            moistureOptionLabel: 'Moisture...',
+            previewTitle: 'Preview',
+            letterboxTitle: 'Add black letterbox bars at top and bottom',
+            letterboxLabel: 'Black Bars',
+            brightenTitle: 'Slightly brighten background image',
+            brightenLabel: 'Brightness',
+            dragMoveText: 'Move Text',
+            dragMoveImage: 'Move Image',
+            rotateLeftBtn: 'Rotate Left',
+            rotateRightBtn: 'Rotate Right',
+            canvasLockTitle: 'Lock / Unlock canvas interaction',
+            canvasLockLabel: 'Lock',
+            redrawBtn: 'Redraw',
+            resetBtn: 'Reset Settings',
+            advancedSettingsSummary: 'Advanced Settings (Font Size, Position, Image Scale, Brightness)',
+            textSizeLine1Label: 'Font Size (Line 1)',
+            textSizeLine2Label: 'Font Size (Line 2)',
+            posYLabel: 'Text Vertical Pos (Y)',
+            posXLabel: 'Text Horizontal Pos (X)',
+            imgScaleLabel: 'Image Scale',
+            imgBrightnessLabel: 'Image Brightness',
+            generateBtn: 'Generate Image',
+            generateGifBtn: 'Generate GIF',
+            footerDisclaimer: '* This is an unofficial fan-made tool for "Umamusume: Pretty Derby".',
+            modalImageReadyTitle: 'Your Race Title Image Is Ready!',
+            modalSaveDescHtml: 'Long-press (or right-click) the image to save it to your device.<br><span style="color: var(--primary-hover, #1b5e20); font-weight: bold;">Please attach the saved image when sharing on X (Twitter).</span>',
+            modalImageAlt: 'Race Title Cut Image',
+            downloadBtn: 'Download',
+            shareOnXBtn: 'Share on X',
+            closeBtn: 'Close',
+            modalGifGeneratingTitle: 'Generating GIF Animation...',
+            modalGifDoneTitle: 'Your GIF Animation Is Ready!',
+            modalGifWaitDesc: 'Please wait a moment',
+            modalGifAlt: 'GIF Animation Preview',
+            charCount: (len) => `${len}/50 chars`,
+            errGeneric: 'An error occurred',
+            errEmoji: 'Emojis cannot be used',
+            errObstaclePrompt: 'Please change Surface to "Jump"',
+            errObstacleBtn: '(Change)',
+            variantPanelTitleWithRace: (name) => `Switch Name / Edition: ${name}`,
+            editionStandard: 'Standard',
+            editionUma: 'Umamusume',
+            metaMoreNotations: (n) => `+${n} ${n === 1 ? 'name' : 'names'}`,
+            metaMoreEditions: (n) => `+${n} ${n === 1 ? 'edition' : 'editions'}`,
+            metaSeparator: ' · ',
+            overseasBadgePrefix: 'INTL',
+            toastSelectImage: 'Please select an image file',
+            toastImageLoaded: 'Image loaded',
+            toastConvertingHeic: 'Converting HEIC image...',
+            toastHeicUnsupported: 'HEIC conversion is not supported. Please use a JPEG or PNG image',
+            toastHeicUnsupportedTry: 'HEIC conversion is not supported. Please try JPEG or PNG format',
+            toastImageLoadFailed: 'Failed to load image',
+            toastClipboardReadUnsupported: 'Your browser does not support reading from clipboard',
+            toastClipboardNoImage: 'No image found in clipboard',
+            toastClipboardReadFailed: 'Failed to read image from clipboard (permission required)',
+            toastNoImageToRotate: 'No image selected to rotate',
+            toastImageRotated: (deg) => `Rotated image to ${deg}°`,
+            toastImageReset: 'Selected image has been reset',
+            toastCanvasRedrawn: 'Canvas redrawn',
+            toastCanvasLocked: 'Canvas interaction locked',
+            toastCanvasUnlocked: 'Canvas interaction unlocked',
+            toastSettingsReset: 'Settings reset',
+            toastImageDownloaded: 'Image downloaded',
+            toastImageCopyFailed: 'Failed to copy image',
+            toastImageCopied: 'Image copied to clipboard',
+            toastClipboardCopyUnsupported: 'Copying to clipboard is not supported',
+            toastEnterRaceName: 'Please enter a race name on Line 1',
+            toastGifLibLoadFailed: 'Failed to load GIF library',
+            toastGifWorkerLoadFailed: 'Failed to load GIF worker. Please check your network connection',
+            toastGifGenFailed: 'Failed to generate GIF',
+            toastGifDownloaded: 'GIF animation downloaded',
+            tweetStatic: (name) => `Created a "${name}" race title cut!\n#Umamusume #UmamusumeTitleMaker\n`,
+            tweetGif: (name) => `Created a "${name}" race title cut GIF!\n#Umamusume #UmamusumeTitleMaker\n`
+        }
+    };
+
+    function t(key, ...args) {
+        const dict = I18N_TEXT[currentLang] || I18N_TEXT.ja;
+        const val = Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : I18N_TEXT.ja[key];
+        if (typeof val === 'function') return val(...args);
+        return val !== undefined ? val : key;
+    }
+
+    const COURSE_EN_MAP = {
+        '札幌': 'Sapporo', '函館': 'Hakodate', '新潟': 'Niigata', '福島': 'Fukushima', '中山': 'Nakayama',
+        '東京': 'Tokyo', '中京': 'Chukyo', '京都': 'Kyoto', '阪神': 'Hanshin', '小倉': 'Kokura',
+        '帯広': 'Obihiro', '門別': 'Monbetsu', '盛岡': 'Morioka', '水沢': 'Mizusawa', '浦和': 'Urawa',
+        '船橋': 'Funabashi', '大井': 'Oi', '川崎': 'Kawasaki', '金沢': 'Kanazawa', '笠松': 'Kasamatsu',
+        '名古屋': 'Nagoya', '園田': 'Sonoda', '姫路': 'Himeji', '高知': 'Kochi', '佐賀': 'Saga',
+        'アスコット': 'Ascot', 'アブドゥルアジーズ': 'King Abdulaziz', 'ヴェリフェディ': 'Veliefendi',
+        'エプソム': 'Epsom', 'ガルフストリーム': 'Gulfstream Park', 'カラ': 'Curragh',
+        'キーンランド': 'Keeneland', 'グッドウッド': 'Goodwood', 'クランジ': 'Kranji',
+        'ケルン': 'Cologne', 'コーフィールド': 'Caulfield', 'コロニアルダウンズ': 'Colonial Downs',
+        'サラトガ': 'Saratoga', 'サンクルー': 'Saint-Cloud', 'サンタアニタパーク': 'Santa Anita Park',
+        'サンダウン': 'Sandown', 'シャティン': 'Sha Tin', 'シャンティイ': 'Chantilly',
+        'セランゴール': 'Selangor', 'ソウル': 'Seoul', 'チャーチルダウンズ': 'Churchill Downs',
+        'デルマー': 'Del Mar', 'ドンカスター': 'Doncaster', 'ドーヴィル': 'Deauville',
+        'ナドアルシバ': 'Nad Al Sheba', 'ニューベリー': 'Newbury', 'ニューマーケット': 'Newmarket',
+        'ハッピーバレー': 'Happy Valley', 'バーデンバーデン': 'Baden-Baden', 'ピムリコ': 'Pimlico',
+        'フレミントン': 'Flemington', 'ベルモントパーク': 'Belmont Park', 'ホッペガルテン': 'Hoppegarten',
+        'ムーニーバレー': 'Moonee Valley', 'メイダン': 'Meydan', 'ヨーク': 'York',
+        'ランドウィック': 'Randwick', 'レパーズタウン': 'Leopardstown', 'ローズヒル': 'Rosehill',
+        'ローズヒルガーデンズ': 'Rosehill Gardens', 'ローレルパーク': 'Laurel Park', 'ロンシャン': 'Longchamp'
+    };
+
+    const FIELD_TYPE_EN_MAP = {
+        '芝': 'Turf',
+        'ダート': 'Dirt',
+        '障害': 'Jump',
+        'オールウェザー': 'All-Weather',
+        'ばんえい': "Ban'ei"
+    };
+
+    const DIRECTION_EN_MAP = {
+        '左': 'Left',
+        '右': 'Right',
+        '直線': 'Straight',
+        '左内': 'Left (Inner)',
+        '左外': 'Left (Outer)',
+        '右内': 'Right (Inner)',
+        '右外': 'Right (Outer)'
+    };
+
+    const WEATHER_EN_MAP = {
+        '晴': 'Sunny',
+        '曇': 'Cloudy',
+        '雨': 'Rainy',
+        '雪': 'Snowy',
+        '小雨': 'Light Rain',
+        '小雪': 'Light Snow'
+    };
+
+    const CONDITION_EN_MAP = {
+        '良': 'Firm',
+        '稍重': 'Good',
+        '重': 'Soft',
+        '不良': 'Heavy'
+    };
+
+    const DETAIL_EN_MAPS = {
+        course: COURSE_EN_MAP,
+        fieldType: FIELD_TYPE_EN_MAP,
+        direction: DIRECTION_EN_MAP,
+        weather: WEATHER_EN_MAP,
+        condition: CONDITION_EN_MAP
+    };
+
+    function localizeDetailValue(category, rawVal, lang = currentLang) {
+        if (!rawVal || lang !== 'en') return rawVal || '';
+        const map = DETAIL_EN_MAPS[category];
+        if (!map) return rawVal;
+        return map[rawVal] || rawVal;
+    }
+
+    function toCanonicalDetailValue(category, rawVal) {
+        if (!rawVal) return '';
+        const map = DETAIL_EN_MAPS[category];
+        if (!map) return rawVal;
+        if (Object.prototype.hasOwnProperty.call(map, rawVal)) return rawVal;
+        const lower = String(rawVal).trim().toLowerCase();
+        for (const [jp, en] of Object.entries(map)) {
+            if (en.toLowerCase() === lower) return jp;
+        }
+        return rawVal;
+    }
+
+    function translateKnownDetailValue(category, rawVal, targetLang = currentLang) {
+        if (!rawVal) return '';
+        const canonical = toCanonicalDetailValue(category, rawVal);
+        if (targetLang === 'en') {
+            return localizeDetailValue(category, canonical, 'en');
+        }
+        return canonical;
+    }
+
+    function formatYearsEn(str) {
+        return String(str || '')
+            .replace(/年/g, '')
+            .replace(/〜/g, '–')
+            .replace(/・/g, ', ');
+    }
+
+    function localizeEditionNote(note, lang = currentLang) {
+        if (!note) return '';
+        if (lang !== 'en') return note;
+        const n = note.trim();
+        if (n === '通常開催') return 'Standard';
+        let m = n.match(/^(.+?)代替開催（(.+?)）$/);
+        if (m) {
+            return `Alt. ${localizeDetailValue('course', m[1].trim(), 'en')} (${formatYearsEn(m[2])})`;
+        }
+        m = n.match(/^(.+?)開催（(.+?)）$/);
+        if (m) {
+            return `${localizeDetailValue('course', m[1].trim(), 'en')} (${formatYearsEn(m[2])})`;
+        }
+        m = n.match(/^旧条件（(.+?)）$/);
+        if (m) {
+            return `Former (${formatYearsEn(m[1])})`;
+        }
+        return n;
+    }
+
+    function formatEditionSummary(ed, lang = currentLang) {
+        if (!ed) return '';
+        return [
+            localizeDetailValue('course', ed.track, lang),
+            localizeDetailValue('fieldType', ed.fieldType, lang),
+            localizeDetailValue('direction', ed.direction, lang),
+            ed.distance
+        ].filter(Boolean).join(' ');
+    }
+
     const state = {
         bgImage: null,
         imgRotation: 0, // 0, 90, 180, 270 degrees
-        textLine1: '東京優駿',
+        textLine1: DEFAULT_RACE_NAME_BY_LANG[currentLang] || '東京優駿',
         textLine2: '',
         // Line 2 detail fields
         detailCourse: '東京',
@@ -61,11 +469,21 @@ document.addEventListener('DOMContentLoaded', () => {
     const clearRaceInputBtn = document.getElementById('clearRaceInputBtn');
     const raceSuggestionsBox = document.getElementById('raceSuggestionsBox');
     const textLine1Error = document.getElementById('textLine1Error');
+    const raceVariantPanel = document.getElementById('raceVariantPanel');
+    const raceVariantPanelTitle = document.getElementById('raceVariantPanelTitle');
+    const closeVariantPanelBtn = document.getElementById('closeVariantPanelBtn');
+    const raceNotationRow = document.getElementById('raceNotationRow');
+    const raceNotationChips = document.getElementById('raceNotationChips');
+    const raceEditionRow = document.getElementById('raceEditionRow');
+    const raceEditionChips = document.getElementById('raceEditionChips');
+
+    const langBtnJa = document.getElementById('langBtnJa');
+    const langBtnEn = document.getElementById('langBtnEn');
 
     function updateLine1CharCount() {
         if (!textLine1CharNote) return;
         const len = textLine1Input ? textLine1Input.value.length : (state.textLine1 || '').length;
-        textLine1CharNote.textContent = `${len}/50文字`;
+        textLine1CharNote.textContent = t('charCount', len);
     }
 
     // Detail Selects & Custom Inputs (6 items)
@@ -136,6 +554,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const downloadModalBtn = document.getElementById('downloadModalBtn');
     const twitterShareBtn = document.getElementById('twitterShareBtn');
     const closeModalBtn = document.getElementById('closeModalBtn');
+    const closeModalHeaderBtn = document.getElementById('closeModalHeaderBtn');
     const copyImageBtn = document.getElementById('copyImageBtn');
 
     // GIF Modal step elements
@@ -149,12 +568,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const gifTwitterShareBtn = document.getElementById('gifTwitterShareBtn');
     const downloadGifBtn = document.getElementById('downloadGifBtn');
     const closeGifModalBtn = document.getElementById('closeGifModalBtn');
+    const closeGifModalHeaderBtn = document.getElementById('closeGifModalHeaderBtn');
 
     let currentGifBlobUrl = null;
 
     // NG Words Filter State & Encoded Fallback
     let ngWords = [];
     let isNgWordDetected = false;
+    let registeredRaceNameSet = new Set();
 
     const FALLBACK_NG_WORDS_B64 = "";
 
@@ -245,8 +666,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function validateAllInputs() {
         const isObstacleMode = fieldTypeSelect && fieldTypeSelect.value === '障害';
+        const normalizedLine1Trimmed = normalizeText((state.textLine1 || '').trim());
+        const isRegisteredRaceName = Boolean(normalizedLine1Trimmed && registeredRaceNameSet.has(normalizedLine1Trimmed));
+        const requiresObstacleChange = !isObstacleMode && Boolean(state.textLine1 && state.textLine1.includes('障害'));
 
-        const line1Result = checkTextError(state.textLine1);
+        let line1Result;
+        if (hasEmoji(state.textLine1)) {
+            line1Result = { error: true, type: 'emoji' };
+        } else if (isRegisteredRaceName && !requiresObstacleChange) {
+            line1Result = { error: false, type: null };
+        } else {
+            line1Result = checkTextError(state.textLine1);
+        }
         const line2Result = isObstacleMode ? { error: false, type: null } : checkTextError(state.textLine2);
 
         let isCourseError = false;
@@ -258,20 +689,20 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (courseInput) courseInput.classList.add('input-error');
                 if (courseCharHint) {
                     courseCharHint.classList.add('hint-error');
-                    courseCharHint.textContent = courseVal.length > 10 ? '10文字まで（文字数超過）' : '10文字まで';
+                    courseCharHint.textContent = courseVal.length > 10 ? t('max10CharsExceeded') : t('max10Chars');
                 }
             } else {
                 if (courseInput) courseInput.classList.remove('input-error');
                 if (courseCharHint) {
                     courseCharHint.classList.remove('hint-error');
-                    courseCharHint.textContent = '10文字まで';
+                    courseCharHint.textContent = t('max10Chars');
                 }
             }
         } else {
             if (courseInput) courseInput.classList.remove('input-error');
             if (courseCharHint) {
                 courseCharHint.classList.remove('hint-error');
-                courseCharHint.textContent = '10文字まで';
+                courseCharHint.textContent = t('max10Chars');
             }
         }
 
@@ -284,20 +715,20 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (fieldTypeInput) fieldTypeInput.classList.add('input-error');
                 if (fieldTypeCharHint) {
                     fieldTypeCharHint.classList.add('hint-error');
-                    fieldTypeCharHint.textContent = fieldTypeVal.length > 10 ? '10文字まで（文字数超過）' : '10文字まで';
+                    fieldTypeCharHint.textContent = fieldTypeVal.length > 10 ? t('max10CharsExceeded') : t('max10Chars');
                 }
             } else {
                 if (fieldTypeInput) fieldTypeInput.classList.remove('input-error');
                 if (fieldTypeCharHint) {
                     fieldTypeCharHint.classList.remove('hint-error');
-                    fieldTypeCharHint.textContent = '10文字まで';
+                    fieldTypeCharHint.textContent = t('max10Chars');
                 }
             }
         } else {
             if (fieldTypeInput) fieldTypeInput.classList.remove('input-error');
             if (fieldTypeCharHint) {
                 fieldTypeCharHint.classList.remove('hint-error');
-                fieldTypeCharHint.textContent = '10文字まで';
+                fieldTypeCharHint.textContent = t('max10Chars');
             }
         }
 
@@ -323,12 +754,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // 連結文字列によるNGワード迂回判定
         // 「障害」選択時はNGワード判定の範囲を「レース名 + レース場 + コース」にする
+        const line1ForCombined = (isRegisteredRaceName && !requiresObstacleChange) ? '' : (state.textLine1 || '');
         const rawCombinedText = isObstacleMode ? (
-            (state.textLine1 || '') +
+            line1ForCombined +
             (state.detailCourse || '') +
             (state.detailFieldType || '')
         ).replace(/\s+/g, '') : (
-            (state.textLine1 || '') +
+            line1ForCombined +
             (state.detailCourse || '') +
             (state.detailFieldType || '') +
             (state.detailDirection || '') +
@@ -348,11 +780,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     const span = textLine1Error.querySelector('span');
                     if (span) {
                         if (line1Result.type === 'emoji') {
-                            span.textContent = '絵文字は使用できません';
+                            span.textContent = t('errEmoji');
                         } else if (!isObstacleMode && state.textLine1 && state.textLine1.includes('障害')) {
-                            span.innerHTML = 'コースを「障害」に変更してください<button type="button" id="changeToObstacleBtn" style="background:none;border:none;color:inherit;font:inherit;text-decoration:underline;font-weight:bold;cursor:pointer;padding:0 2px;margin-left:2px;">（変更する）</button>';
+                            span.innerHTML = `${escapeHtml(t('errObstaclePrompt'))}<button type="button" id="changeToObstacleBtn" style="background:none;border:none;color:inherit;font:inherit;text-decoration:underline;font-weight:bold;cursor:pointer;padding:0 2px;margin-left:2px;">${escapeHtml(t('errObstacleBtn'))}</button>`;
                         } else {
-                            span.textContent = 'エラーが発生しました';
+                            span.textContent = t('errGeneric');
                         }
                     }
                 }
@@ -429,15 +861,15 @@ document.addEventListener('DOMContentLoaded', () => {
     function syncLine2FromDetails() {
         const parts = [];
         if (state.detailEnabled.course && state.detailCourse) {
-            const val = formatItemSpace(state.detailCourse);
+            const val = formatItemSpace(localizeDetailValue('course', state.detailCourse, currentLang));
             if (val) parts.push(val);
         }
         if (state.detailEnabled.fieldType && state.detailFieldType) {
-            const val = formatItemSpace(state.detailFieldType);
+            const val = formatItemSpace(localizeDetailValue('fieldType', state.detailFieldType, currentLang));
             if (val) parts.push(val);
         }
         if (state.detailEnabled.direction && state.detailDirection) {
-            const val = formatItemSpace(state.detailDirection);
+            const val = formatItemSpace(localizeDetailValue('direction', state.detailDirection, currentLang));
             if (val) parts.push(val);
         }
         if (state.detailEnabled.dist && state.detailDist) {
@@ -445,11 +877,11 @@ document.addEventListener('DOMContentLoaded', () => {
             if (val) parts.push(val);
         }
         if (state.detailEnabled.weather && state.detailWeather) {
-            const val = formatItemSpace(state.detailWeather);
+            const val = formatItemSpace(localizeDetailValue('weather', state.detailWeather, currentLang));
             if (val) parts.push(val);
         }
         if (state.detailEnabled.condition && state.detailCondition) {
-            const val = formatItemSpace(state.detailCondition);
+            const val = formatItemSpace(localizeDetailValue('condition', state.detailCondition, currentLang));
             if (val) parts.push(val);
         }
 
@@ -478,8 +910,8 @@ document.addEventListener('DOMContentLoaded', () => {
             return racecourseMap[c];
         }
 
-        // フォールバック (CSV未読込時)
-        const rightCourses = ['札幌', '函館', '福島', '中山', '京都', '阪神', '小倉', '門別', '水沢', '金沢', '笠松', '名古屋', '園田', '姫路', '高知', '佐賀', 'アスコット', 'グッドウッド', 'シャティン', 'シャンティイ', 'ドーヴィル', 'ニューマーケット', 'ハッピーバレー', 'ランドウィック', 'ローズヒル', 'ロンシャン'];
+        // フォールバック (JSON未読込時)
+        const rightCourses = ['札幌', '函館', '福島', '中山', '京都', '阪神', '小倉', '門別', '水沢', '大井', '金沢', '笠松', '名古屋', '園田', '姫路', '高知', '佐賀', 'アスコット', 'グッドウッド', 'シャティン', 'シャンティイ', 'ドーヴィル', 'ニューマーケット', 'ハッピーバレー', 'ランドウィック', 'ローズヒル', 'ロンシャン'];
         if (rightCourses.includes(c)) {
             return '右';
         }
@@ -593,6 +1025,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function setupCustomDetailPair(selectEl, inputEl, stateProp, wrapperEl = null, hintEl = null, onUpdate = null) {
         if (!selectEl) return;
         const boxEl = selectEl.closest('.detail-item-box');
+        const category = stateProp === 'detailCourse' ? 'course' : (stateProp === 'detailFieldType' ? 'fieldType' : null);
 
         selectEl.addEventListener('change', (e) => {
             const val = e.target.value;
@@ -618,6 +1051,10 @@ document.addEventListener('DOMContentLoaded', () => {
                             if (parts.length > 2) cleanVal = parts[0] + '.' + parts.slice(1).join('');
                             inputEl.value = cleanVal;
                             state[stateProp] = cleanVal ? cleanVal + '%' : '';
+                        } else if (category) {
+                            const localized = translateKnownDetailValue(category, inputEl.value, currentLang);
+                            inputEl.value = localized;
+                            state[stateProp] = toCanonicalDetailValue(category, localized);
                         } else {
                             state[stateProp] = inputEl.value;
                         }
@@ -629,7 +1066,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (targetDisplayEl) targetDisplayEl.style.display = 'none';
                 if (hintEl) hintEl.style.display = 'none';
                 state[stateProp] = val;
-                if (inputEl) inputEl.value = val;
+                if (inputEl) {
+                    inputEl.value = category ? localizeDetailValue(category, val, currentLang) : val;
+                }
             }
             syncLine2FromDetails();
             if (typeof onUpdate === 'function') onUpdate();
@@ -651,6 +1090,8 @@ document.addEventListener('DOMContentLoaded', () => {
                         e.target.value = cleanVal;
                     }
                     state[stateProp] = cleanVal ? cleanVal + '%' : '';
+                } else if (category) {
+                    state[stateProp] = toCanonicalDetailValue(category, e.target.value);
                 } else {
                     state[stateProp] = e.target.value;
                 }
@@ -676,6 +1117,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!selectEl) return;
         const boxEl = selectEl.closest('.detail-item-box');
 
+        const category = selectId === 'courseSelect' ? 'course' : (selectId === 'fieldTypeSelect' ? 'fieldType' : null);
+        const localizedInputVal = (category && val) ? localizeDetailValue(category, val, currentLang) : val;
+
         const targetDisplayEl = wrapperEl || inputEl;
         const matchingOption = Array.from(selectEl.options).find(opt => opt.value === val);
 
@@ -688,7 +1132,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 } else if (selectId === 'conditionSelect' && val) {
                     inputEl.value = val.replace(/[^\d.]/g, '');
                 } else {
-                    inputEl.value = val;
+                    inputEl.value = localizedInputVal;
                 }
             }
             if (targetDisplayEl) targetDisplayEl.style.display = 'none';
@@ -702,7 +1146,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 } else if (selectId === 'conditionSelect' && val) {
                     inputEl.value = val.replace(/[^\d.]/g, '');
                 } else {
-                    inputEl.value = val || '';
+                    inputEl.value = localizedInputVal || '';
                 }
             }
             if (targetDisplayEl) targetDisplayEl.style.display = 'block';
@@ -787,27 +1231,81 @@ document.addEventListener('DOMContentLoaded', () => {
         menu.setAttribute('role', 'listbox');
         dropdown.appendChild(menu);
 
+        function appendDropdownOption(value, label, extraClass = '') {
+            const item = document.createElement('button');
+            item.type = 'button';
+            item.className = 'dropdown-item' + (value === selectEl.value ? ' active' : '') + (extraClass ? ` ${extraClass}` : '');
+            item.dataset.value = value;
+            item.textContent = label;
+            item.setAttribute('role', 'option');
+
+            item.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (selectEl.value !== value) {
+                    selectEl.value = value;
+                    selectEl.dispatchEvent(new Event('change', { bubbles: true }));
+                }
+                closeDropdown();
+            });
+
+            menu.appendChild(item);
+        }
+
+        function appendDropdownHeader(label) {
+            const headerDiv = document.createElement('div');
+            headerDiv.className = 'dropdown-header';
+            headerDiv.textContent = label;
+            menu.appendChild(headerDiv);
+        }
+
         function populateItems() {
             menu.innerHTML = '';
-            Array.from(selectEl.options).forEach(opt => {
-                const item = document.createElement('button');
-                item.type = 'button';
-                item.className = 'dropdown-item' + (opt.value === selectEl.value ? ' active' : '');
-                item.dataset.value = opt.value;
-                item.textContent = opt.textContent;
-                item.setAttribute('role', 'option');
+            const optionGroups = Array.isArray(selectEl._optionGroups) ? selectEl._optionGroups : null;
+            const optgroupEls = !optionGroups && selectEl.children
+                ? Array.from(selectEl.children).filter(el => el && el.tagName === 'OPTGROUP')
+                : [];
 
-                item.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    if (selectEl.value !== opt.value) {
-                        selectEl.value = opt.value;
-                        selectEl.dispatchEvent(new Event('change', { bubbles: true }));
-                    }
-                    closeDropdown();
+            if (optionGroups && optionGroups.length > 0) {
+                menu.classList.add('has-headers');
+                optionGroups.forEach(group => {
+                    const groupLabel = currentLang === 'en' ? (group.group_en || group.group) : (group.group || group.group_en);
+                    if (groupLabel) appendDropdownHeader(groupLabel);
+                    (group.items || []).forEach(entry => {
+                        const val = typeof entry === 'object' ? entry.name : entry;
+                        const label = currentLang === 'en'
+                            ? ((typeof entry === 'object' ? entry.name_en : null) || localizeDetailValue('course', val, 'en'))
+                            : val;
+                        appendDropdownOption(val, label);
+                    });
                 });
-
-                menu.appendChild(item);
-            });
+                const customOpt = Array.from(selectEl.options).find(opt => opt.value === 'custom');
+                if (customOpt) {
+                    appendDropdownOption(customOpt.value, customOpt.textContent, 'dropdown-item-custom-divider');
+                }
+            } else if (optgroupEls.length > 0) {
+                menu.classList.add('has-headers');
+                Array.from(selectEl.children).forEach(child => {
+                    if (child.tagName === 'OPTGROUP') {
+                        const groupLabel = currentLang === 'en'
+                            ? (child.getAttribute('data-group-en') || child.getAttribute('label') || child.label || '')
+                            : (child.getAttribute('data-group-ja') || child.getAttribute('label') || child.label || '');
+                        if (groupLabel) appendDropdownHeader(groupLabel);
+                        Array.from(child.children || []).forEach(opt => {
+                            if (opt.tagName === 'OPTION') {
+                                appendDropdownOption(opt.value, opt.textContent);
+                            }
+                        });
+                    } else if (child.tagName === 'OPTION') {
+                        const extraClass = child.value === 'custom' ? 'dropdown-item-custom-divider' : '';
+                        appendDropdownOption(child.value, child.textContent, extraClass);
+                    }
+                });
+            } else {
+                menu.classList.remove('has-headers');
+                Array.from(selectEl.options).forEach(opt => {
+                    appendDropdownOption(opt.value, opt.textContent);
+                });
+            }
 
             updateSelectedDisplay();
         }
@@ -905,6 +1403,143 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    let allRaceGroups = [];
+    let activeRaceGroup = null;
+    let activeEditionKey = '';
+
+    function localizeDetailSelectOptions(lang = currentLang) {
+        const selectConfigs = [
+            { el: courseSelect, category: 'course', customKey: 'customOptionLabel' },
+            { el: fieldTypeSelect, category: 'fieldType', customKey: 'customOptionLabel' },
+            { el: directionSelect, category: 'direction', customKey: null },
+            { el: distSelect, category: null, customKey: 'customOptionLabel' },
+            { el: weatherSelect, category: 'weather', customKey: null },
+            { el: conditionSelect, category: 'condition', customKey: 'moistureOptionLabel' }
+        ];
+
+        selectConfigs.forEach(({ el, category, customKey }) => {
+            if (!el) return;
+            if (el.children && typeof el.children.length === 'number') {
+                Array.from(el.children).forEach(child => {
+                    if (child && child.tagName === 'OPTGROUP') {
+                        const grpLabel = lang === 'en'
+                            ? (child.getAttribute('data-group-en') || child.getAttribute('data-group-ja') || child.label || '')
+                            : (child.getAttribute('data-group-ja') || child.getAttribute('data-group-en') || child.label || '');
+                        if (grpLabel) {
+                            child.label = grpLabel;
+                            child.setAttribute('label', grpLabel);
+                        }
+                    }
+                });
+            }
+            Array.from(el.options).forEach(opt => {
+                if (opt.value === 'custom' && customKey) {
+                    opt.textContent = t(customKey);
+                } else if (category) {
+                    opt.textContent = localizeDetailValue(category, opt.value, lang);
+                }
+            });
+            if (el._populateDropdownItems) {
+                el._populateDropdownItems();
+            }
+        });
+
+        if (courseInput && courseInput.value) {
+            courseInput.value = translateKnownDetailValue('course', courseInput.value, lang);
+        }
+        if (fieldTypeInput && fieldTypeInput.value) {
+            fieldTypeInput.value = translateKnownDetailValue('fieldType', fieldTypeInput.value, lang);
+        }
+    }
+
+    function applyLanguage(lang, { persist = false } = {}) {
+        const normalizedLang = lang === 'en' ? 'en' : 'ja';
+        currentLang = normalizedLang;
+
+        if (typeof document !== 'undefined') {
+            if (document.documentElement) {
+                document.documentElement.lang = normalizedLang;
+            }
+            document.title = t('pageTitle');
+        }
+
+        if (persist) {
+            try {
+                if (typeof localStorage !== 'undefined') {
+                    localStorage.setItem(LANG_STORAGE_KEY, normalizedLang);
+                }
+            } catch (e) { }
+        }
+
+        if (langBtnJa) {
+            const isJa = normalizedLang === 'ja';
+            langBtnJa.classList.toggle('is-active', isJa);
+            langBtnJa.setAttribute('aria-pressed', isJa ? 'true' : 'false');
+        }
+        if (langBtnEn) {
+            const isEn = normalizedLang === 'en';
+            langBtnEn.classList.toggle('is-active', isEn);
+            langBtnEn.setAttribute('aria-pressed', isEn ? 'true' : 'false');
+        }
+
+        if (typeof document !== 'undefined' && typeof document.querySelectorAll === 'function') {
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (key) el.textContent = t(key);
+            });
+            document.querySelectorAll('[data-i18n-html]').forEach(el => {
+                const key = el.getAttribute('data-i18n-html');
+                if (key) el.innerHTML = t(key);
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (key) el.setAttribute('placeholder', t(key));
+            });
+            document.querySelectorAll('[data-i18n-title]').forEach(el => {
+                const key = el.getAttribute('data-i18n-title');
+                if (key) el.setAttribute('title', t(key));
+            });
+            document.querySelectorAll('[data-i18n-aria-label]').forEach(el => {
+                const key = el.getAttribute('data-i18n-aria-label');
+                if (key) el.setAttribute('aria-label', t(key));
+            });
+            document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+                const key = el.getAttribute('data-i18n-alt');
+                if (key) el.setAttribute('alt', t(key));
+            });
+        }
+
+        if (presetChips) {
+            presetChips.forEach(chip => {
+                const label = normalizedLang === 'en'
+                    ? (chip.getAttribute('data-label-en') || chip.getAttribute('data-preset-en') || chip.textContent)
+                    : (chip.getAttribute('data-label-ja') || chip.getAttribute('data-preset') || chip.textContent);
+                if (label) chip.textContent = label;
+            });
+        }
+
+        if (!hasUserEditedLine1 && textLine1Input) {
+            const defaultName = DEFAULT_RACE_NAME_BY_LANG[normalizedLang] || '東京優駿';
+            textLine1Input.value = defaultName;
+            state.textLine1 = defaultName;
+            if (clearRaceInputBtn) {
+                clearRaceInputBtn.style.display = defaultName ? 'block' : 'none';
+            }
+        }
+
+        localizeDetailSelectOptions(normalizedLang);
+        updateLine1CharCount();
+        syncLine2FromDetails();
+
+        if (activeRaceGroup && raceVariantPanel && raceVariantPanel.style.display !== 'none') {
+            renderRaceVariantPanel(activeRaceGroup, state.textLine1, null);
+        }
+
+        if (raceSuggestionsBox && raceSuggestionsBox.style.display !== 'none' && typeof window._rerenderRaceSuggestions === 'function') {
+            window._rerenderRaceSuggestions();
+        }
+    }
+
     const distCustomWrapper = document.getElementById('distCustomWrapper');
     const conditionCustomWrapper = document.getElementById('conditionCustomWrapper');
 
@@ -916,6 +1551,20 @@ document.addEventListener('DOMContentLoaded', () => {
     setupCustomDetailPair(conditionSelect, conditionInput, 'detailCondition', conditionCustomWrapper);
 
     initCustomDropdowns();
+
+    if (langBtnJa) {
+        langBtnJa.addEventListener('click', () => applyLanguage('ja', { persist: true }));
+    }
+    if (langBtnEn) {
+        langBtnEn.addEventListener('click', () => applyLanguage('en', { persist: true }));
+    }
+    if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+        window.addEventListener('storage', (e) => {
+            if (e.key === LANG_STORAGE_KEY && (e.newValue === 'ja' || e.newValue === 'en')) {
+                applyLanguage(e.newValue, { persist: false });
+            }
+        });
+    }
 
     // Detail item enable checkboxes setup
     const enableCheckboxes = {
@@ -964,44 +1613,102 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Initial Line 2 Sync
-    syncLine2FromDetails();
-    updateLine1CharCount();
+    // Initial UI Language & Line 2 Sync
+    applyLanguage(currentLang, { persist: false });
 
-    if (clearRaceInputBtn && textLine1Input) {
-        clearRaceInputBtn.style.display = textLine1Input.value ? 'block' : 'none';
-    }
-
-    // --- Racecourse List CSV Logic ---
+    // --- Option List JSON Logic (Racecourses & Sections) ---
     let racecourseMap = {};
 
-    async function loadRacecourseList() {
+    function applyRacecourseOptionGroups(groups) {
+        if (!Array.isArray(groups) || groups.length === 0) return;
+
+        groups.forEach(group => {
+            (group.items || []).forEach(item => {
+                const name = item && item.name ? item.name.trim() : '';
+                if (!name) return;
+                if (item.direction) {
+                    racecourseMap[name] = item.direction.trim();
+                }
+                if (item.name_en) {
+                    COURSE_EN_MAP[name] = item.name_en.trim();
+                }
+            });
+        });
+
+        if (!courseSelect) return;
+        const currentCourseVal = courseSelect.value || state.detailCourse || '東京';
+        courseSelect._optionGroups = groups;
+
+        if (typeof document !== 'undefined' && typeof document.createElement === 'function') {
+            const existingCustomOpt = Array.from(courseSelect.options || []).find(opt => opt.value === 'custom');
+            const newFlatOptions = [];
+            courseSelect.innerHTML = '';
+
+            groups.forEach(group => {
+                const optgroup = document.createElement('optgroup');
+                const jaLabel = group.group || '';
+                const enLabel = group.group_en || jaLabel;
+                const grpLabel = currentLang === 'en' ? enLabel : jaLabel;
+                optgroup.label = grpLabel;
+                optgroup.setAttribute('label', grpLabel);
+                optgroup.setAttribute('data-group-ja', jaLabel);
+                optgroup.setAttribute('data-group-en', enLabel);
+
+                (group.items || []).forEach(item => {
+                    const name = item && item.name ? item.name.trim() : '';
+                    if (!name) return;
+                    const opt = document.createElement('option');
+                    opt.value = name;
+                    opt.textContent = currentLang === 'en' ? (item.name_en || localizeDetailValue('course', name, 'en')) : name;
+                    optgroup.appendChild(opt);
+                    newFlatOptions.push(opt);
+                });
+
+                courseSelect.appendChild(optgroup);
+            });
+
+            const customOpt = document.createElement('option');
+            customOpt.value = 'custom';
+            customOpt.textContent = t('customOptionLabel');
+            courseSelect.appendChild(customOpt);
+            newFlatOptions.push(customOpt);
+
+            // Ensure mock select elements in tests keep .options synced
+            if (Array.isArray(courseSelect.options) && !courseSelect.options.includes(customOpt)) {
+                courseSelect.options = newFlatOptions;
+            }
+            if (Array.from(courseSelect.options || []).some(opt => opt.value === currentCourseVal)) {
+                courseSelect.value = currentCourseVal;
+            } else if (existingCustomOpt && currentCourseVal === 'custom') {
+                courseSelect.value = 'custom';
+            }
+        }
+
+        localizeDetailSelectOptions(currentLang);
+    }
+
+    async function loadOptionList() {
         try {
             const versionBadge = document.querySelector('.version-badge');
             const version = versionBadge ? versionBadge.textContent.trim().replace(/^v/, '') : '';
             const queryParam = version ? `?v=${version}` : '';
 
-            const response = await fetch(`data/racecourse_list.csv${queryParam}`);
+            const response = await fetch(`data/option_list.json${queryParam}`);
             if (!response.ok) return;
 
-            const csvText = await response.text();
-            if (typeof Papa === 'undefined') return;
+            const data = typeof response.json === 'function'
+                ? await response.json()
+                : JSON.parse(await response.text());
 
-            const parsed = Papa.parse(csvText, { header: true, skipEmptyLines: true }).data;
-            parsed.forEach(row => {
-                const name = row.course_name ? row.course_name.trim() : '';
-                const dir = row.direction ? row.direction.trim() : '';
-                if (name && dir) {
-                    racecourseMap[name] = dir;
-                }
-            });
+            if (data && Array.isArray(data.racecourse_name)) {
+                applyRacecourseOptionGroups(data.racecourse_name);
+            }
         } catch (err) {
-            console.warn('Could not load racecourse_list.csv:', err);
+            console.warn('Could not load option_list.json:', err);
         }
     }
 
     // --- Race List CSV & Autocomplete Suggestion Logic ---
-    let allRaceList = [];
 
     function mapCsvGradeToUiGrade(grade, source) {
         if (!grade) return '';
@@ -1017,7 +1724,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const prefixMap = {
             jra: 'JRA',
             nar: 'NAR',
-            overseas: '海外'
+            overseas: t('overseasBadgePrefix')
         };
         const prefix = prefixMap[source] || '';
         return prefix ? `${prefix} ${g}` : g;
@@ -1057,6 +1764,40 @@ document.addEventListener('DOMContentLoaded', () => {
         return false;
     }
 
+    function escapeHtml(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function splitPipeValues(str) {
+        if (!str) return [];
+        return String(str)
+            .split('|')
+            .map(s => s.trim())
+            .filter(Boolean);
+    }
+
+    function expandRaceAbbrev(name) {
+        if (!name) return '';
+        return name
+            .replace(/アメリカJCC/g, 'アメリカジョッキークラブカップ')
+            .replace(/東スポ杯/g, '東京スポーツ杯')
+            .replace(/F$/, 'フィリーズ')
+            .replace(/S$/, 'ステークス')
+            .replace(/C$/, 'カップ')
+            .replace(/T$/, 'トロフィー')
+            .replace(/H$/, 'ハンデキャップ');
+    }
+
+    function isSimpleAbbreviation(shortName, fullName) {
+        if (!shortName || !fullName) return false;
+        return expandRaceAbbrev(shortName) === fullName;
+    }
+
     async function fetchCsvRows(url) {
         try {
             const response = await fetch(url);
@@ -1068,6 +1809,141 @@ document.addEventListener('DOMContentLoaded', () => {
             console.warn(`Could not load ${url}:`, e);
             return [];
         }
+    }
+
+    function getEditionKey(ed) {
+        if (!ed) return '';
+        return `${ed.track || ''}|${ed.fieldType || ''}|${ed.direction || ''}|${ed.distance || ''}`;
+    }
+
+    function hideRaceVariantPanel() {
+        activeRaceGroup = null;
+        activeEditionKey = '';
+        if (raceVariantPanel) raceVariantPanel.style.display = 'none';
+        if (raceNotationChips) raceNotationChips.innerHTML = '';
+        if (raceEditionChips) raceEditionChips.innerHTML = '';
+    }
+
+    function applyRaceEdition(edition) {
+        if (!edition) return;
+        activeEditionKey = getEditionKey(edition);
+
+        if (edition.track) {
+            checkRestoreFromObihiro(edition.track, false);
+            state.detailCourse = edition.track;
+            updateSelectMatching('courseSelect', 'courseInput', edition.track);
+            flashElement(document.getElementById('courseSelect'));
+        }
+
+        if (edition.fieldType) {
+            state.detailFieldType = edition.fieldType;
+            updateSelectMatching('fieldTypeSelect', 'fieldTypeInput', edition.fieldType);
+            flashElement(document.getElementById('fieldTypeSelect'));
+        }
+
+        if (edition.direction) {
+            state.detailDirection = edition.direction;
+            updateSelectMatching('directionSelect', null, edition.direction);
+            flashElement(document.getElementById('directionSelect'));
+        }
+
+        if (edition.distance) {
+            state.detailDist = edition.distance;
+            updateSelectMatching('distSelect', 'distInput', edition.distance, 'distCustomWrapper');
+            flashElement(document.getElementById('distSelect'));
+        }
+
+        syncLine2FromDetails();
+    }
+
+    function renderRaceVariantPanel(group, currentName, currentEdition) {
+        if (!raceVariantPanel) return;
+        if (!group || (group.nameVariants.length <= 1 && group.editions.length <= 1)) {
+            hideRaceVariantPanel();
+            return;
+        }
+
+        activeRaceGroup = group;
+        if (currentEdition) {
+            activeEditionKey = getEditionKey(currentEdition);
+        } else if (group.editions.length > 0 && !activeEditionKey) {
+            activeEditionKey = getEditionKey(group.editions[0]);
+        }
+
+        if (raceVariantPanelTitle) {
+            const firstEnVariant = currentLang === 'en' ? group.nameVariants.find(v => v.type === 'en') : null;
+            const displayGroupName = (firstEnVariant && firstEnVariant.name) ? firstEnVariant.name : group.defaultName;
+            raceVariantPanelTitle.textContent = t('variantPanelTitleWithRace', displayGroupName);
+        }
+
+        if (raceNotationRow && raceNotationChips) {
+            raceNotationChips.innerHTML = '';
+            if (group.nameVariants.length > 1) {
+                raceNotationRow.style.display = 'flex';
+                const normCurrent = normalizeText((currentName || state.textLine1 || '').trim());
+                const orderedVariants = currentLang === 'en'
+                    ? [
+                        ...group.nameVariants.filter(v => v.type === 'en'),
+                        ...group.nameVariants.filter(v => v.type !== 'en')
+                    ]
+                    : group.nameVariants;
+                orderedVariants.forEach(variant => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    const isActive = normalizeText(variant.name) === normCurrent;
+                    btn.className = 'variant-chip' + (isActive ? ' is-active' : '');
+                    btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+                    btn.textContent = variant.name;
+                    btn.addEventListener('click', () => {
+                        hasUserEditedLine1 = true;
+                        textLine1Input.value = variant.name;
+                        state.textLine1 = variant.name;
+                        updateLine1CharCount();
+                        if (clearRaceInputBtn) clearRaceInputBtn.style.display = 'block';
+                        flashElement(textLine1Input);
+                        validateAllInputs();
+                        renderRaceVariantPanel(group, variant.name, null);
+                    });
+                    raceNotationChips.appendChild(btn);
+                });
+            } else {
+                raceNotationRow.style.display = 'none';
+            }
+        }
+
+        if (raceEditionRow && raceEditionChips) {
+            raceEditionChips.innerHTML = '';
+            if (group.editions.length > 1) {
+                raceEditionRow.style.display = 'flex';
+                group.editions.forEach(edition => {
+                    const edKey = getEditionKey(edition);
+                    const isActive = edKey === activeEditionKey;
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'variant-chip' + (isActive ? ' is-active' : '');
+                    btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+
+                    const mainLabel = formatEditionSummary(edition, currentLang);
+                    const subLabel = edition.note && edition.note !== '通常開催'
+                        ? localizeEditionNote(edition.note, currentLang)
+                        : (edition.source === 'uma' ? t('editionUma') : (edition.isPrimary ? t('editionStandard') : ''));
+
+                    const subHtml = subLabel
+                        ? `<span class="variant-chip-sub">${currentLang === 'en' ? ` (${escapeHtml(subLabel)})` : `（${escapeHtml(subLabel)}）`}</span>`
+                        : '';
+                    btn.innerHTML = escapeHtml(mainLabel) + subHtml;
+                    btn.addEventListener('click', () => {
+                        applyRaceEdition(edition);
+                        renderRaceVariantPanel(group, state.textLine1, edition);
+                    });
+                    raceEditionChips.appendChild(btn);
+                });
+            } else {
+                raceEditionRow.style.display = 'none';
+            }
+        }
+
+        raceVariantPanel.style.display = 'block';
     }
 
     async function loadRaceList() {
@@ -1084,121 +1960,213 @@ document.addEventListener('DOMContentLoaded', () => {
                 fetchCsvRows(`data/race_list_overseas.csv${queryParam}`)
             ]);
 
-            const umaUniqueMap = {};
-            const umaList = [];
+            const groupMap = new Map();
 
-            umaData.forEach(row => {
-                const name = row.race_name ? row.race_name.trim() : '';
-                if (!name || umaUniqueMap[name]) return;
-                const item = {
-                    name: name,
-                    kana: (row.race_name_kana || '').trim(),
-                    grade: (row.race_grade || '').trim(),
-                    track: (row.race_track || '').trim(),
-                    fieldType: (row.fleld_type || row.field_type || '').trim(),
-                    distance: (row.distance || '').trim(),
-                    direction: getDirectionLabel(row.direction || ''),
-                    source: 'uma',
-                    isPrimary: true
-                };
-                umaUniqueMap[name] = item;
-                umaList.push(item);
-            });
-
-            function isDuplicateOfUma(name, kana, track, fieldType, distance, direction) {
-                return umaList.some(u => {
-                    const nameOrKanaMatch = (u.name === name) || (kana && u.kana && u.kana === kana);
-                    if (!nameOrKanaMatch) return false;
-                    return (
-                        u.track === track &&
-                        u.fieldType === fieldType &&
-                        u.distance === distance &&
-                        isDirectionCompatible(direction, u.direction)
-                    );
-                });
+            function getOrCreateGroup(raceId) {
+                if (!groupMap.has(raceId)) {
+                    groupMap.set(raceId, {
+                        raceId: raceId,
+                        hasUma: false,
+                        umaName: '',
+                        umaGrade: '',
+                        extSource: '',
+                        extGrade: '',
+                        primarySource: '',
+                        primaryGrade: '',
+                        defaultName: '',
+                        nameVariants: [],
+                        editions: []
+                    });
+                }
+                return groupMap.get(raceId);
             }
 
-            const externalPrimaryList = [];
-            const externalSecondaryList = [];
-            const seenExternalKeys = new Set();
+            function addNameVariant(group, variant) {
+                const normName = normalizeText(variant.name);
+                if (!normName) return;
+                const existing = group.nameVariants.find(v => normalizeText(v.name) === normName);
+                if (existing) {
+                    if (variant.kana && !existing.kana.includes(variant.kana)) {
+                        existing.kana = [existing.kana, variant.kana].filter(Boolean).join(' ');
+                    }
+                    return;
+                }
+                group.nameVariants.push(variant);
+            }
 
+            function addEdition(group, ed) {
+                if (!ed.track && !ed.fieldType && !ed.distance) return;
+                const existing = group.editions.find(cur => (
+                    cur.track === ed.track &&
+                    cur.fieldType === ed.fieldType &&
+                    cur.distance === ed.distance &&
+                    (isDirectionCompatible(ed.direction, cur.direction) || isDirectionCompatible(cur.direction, ed.direction))
+                ));
+                if (existing) {
+                    if (ed.direction && (!existing.direction || ed.direction.length > existing.direction.length)) {
+                        existing.direction = ed.direction;
+                    }
+                    if (!ed.isPrimary && ed.note && (!existing.note || existing.note === '通常開催')) {
+                        existing.note = ed.note;
+                    }
+                    return;
+                }
+                group.editions.push(ed);
+            }
+
+            // Step A: Load Umamusume entries (preserving CSV order & multi-venue editions)
+            umaData.forEach(row => {
+                const name = row.race_name ? row.race_name.trim() : '';
+                if (!name) return;
+                const raceId = (row.race_id || `uma_${name}`).trim();
+                const group = getOrCreateGroup(raceId);
+                const kana = (row.race_name_kana || '').trim();
+                const grade = (row.race_grade || '').trim();
+                const track = (row.race_track || '').trim();
+                const fieldType = (row.fleld_type || row.field_type || '').trim();
+                const distance = (row.distance || '').trim();
+                const direction = getDirectionLabel(row.direction || '');
+
+                if (!group.hasUma) {
+                    group.hasUma = true;
+                    group.umaName = name;
+                    group.umaGrade = grade;
+                }
+                addNameVariant(group, {
+                    type: 'uma',
+                    name: name,
+                    kana: kana,
+                    source: 'uma'
+                });
+                addEdition(group, {
+                    track: track,
+                    fieldType: fieldType,
+                    direction: direction,
+                    distance: distance,
+                    isPrimary: true,
+                    source: 'uma',
+                    grade: grade,
+                    note: ''
+                });
+            });
+
+            // Step B: Load external JRA / NAR / Overseas entries into the same race_id groups
             function addExternalRow(row, source) {
                 const name = row.race_name ? row.race_name.trim() : '';
                 if (!name) return;
+                const raceId = (row.race_id || `${source}_${name}`).trim();
+                const group = getOrCreateGroup(raceId);
                 const kana = (row.race_name_kana || '').trim();
-                const nameEn = (row.race_name_en || '').trim();
+                const officialNames = splitPipeValues(row.race_name_official || '');
+                const officialKanas = splitPipeValues(row.race_name_official_kana || '');
+                const enNames = splitPipeValues(row.race_name_en || '');
                 const grade = (row.race_grade || '').trim();
                 const track = (row.race_track || '').trim();
                 const fieldType = (row.field_type || row.fleld_type || '').trim();
                 const distance = (row.distance || '').trim();
                 const direction = getDirectionLabel(row.direction || '');
                 const isPrimary = String(row.is_primary).trim().toLowerCase() !== 'false';
-                const note = !isPrimary && row.note ? row.note.trim() : '';
+                const note = row.note ? row.note.trim() : '';
 
-                if (isDuplicateOfUma(name, kana, track, fieldType, distance, direction)) {
-                    return;
+                if (!group.extSource || isPrimary) {
+                    if (!group.extSource || (isPrimary && !group.hasExtPrimary)) {
+                        group.extSource = source;
+                        group.extGrade = grade;
+                        if (isPrimary) group.hasExtPrimary = true;
+                    }
                 }
 
-                const jpKey = `${source}|${name}|${track}|${fieldType}|${distance}|${direction}`;
-                if (!seenExternalKeys.has(jpKey)) {
-                    seenExternalKeys.add(jpKey);
-                    const jpItem = {
+                const nonAbbrevName = officialNames.find(o => isSimpleAbbreviation(name, o)) || name;
+                const allSearchKana = [kana, ...officialKanas].filter(Boolean).join(' ');
+                const hasExpandedInGroup = group.nameVariants.some(v => isSimpleAbbreviation(name, v.name));
+                const hasExpandedInOfficial = officialNames.some(o => isSimpleAbbreviation(name, o));
+
+                if (!hasExpandedInGroup && !hasExpandedInOfficial) {
+                    addNameVariant(group, {
+                        type: 'base',
                         name: name,
-                        displayName: name,
-                        kana: kana,
-                        grade: grade,
-                        track: track,
-                        fieldType: fieldType,
-                        distance: distance,
-                        direction: direction,
-                        source: source,
-                        isPrimary: isPrimary,
-                        note: note
-                    };
-                    if (isPrimary) {
-                        externalPrimaryList.push(jpItem);
-                    } else {
-                        externalSecondaryList.push(jpItem);
-                    }
+                        kana: allSearchKana,
+                        source: source
+                    });
                 }
 
-                if (source === 'overseas' && nameEn) {
-                    const enKey = `${source}|${nameEn}|${track}|${fieldType}|${distance}|${direction}`;
-                    if (!seenExternalKeys.has(enKey)) {
-                        seenExternalKeys.add(enKey);
-                        const enItem = {
-                            name: nameEn,
-                            displayName: `${nameEn}（${name}）`,
-                            subName: name,
-                            kana: kana,
-                            grade: grade,
-                            track: track,
-                            fieldType: fieldType,
-                            distance: distance,
-                            direction: direction,
-                            source: source,
-                            isPrimary: isPrimary,
-                            note: note
-                        };
-                        if (isPrimary) {
-                            externalPrimaryList.push(enItem);
-                        } else {
-                            externalSecondaryList.push(enItem);
-                        }
-                    }
-                }
+                officialNames.forEach((officialName, idx) => {
+                    const vType = isSimpleAbbreviation(name, officialName) ? 'base' : 'official';
+                    addNameVariant(group, {
+                        type: vType,
+                        name: officialName,
+                        kana: officialKanas[idx] || kana,
+                        source: source
+                    });
+                });
+
+                const jpLabel = group.hasUma ? (group.umaName || nonAbbrevName) : nonAbbrevName;
+                enNames.forEach(nameEn => {
+                    addNameVariant(group, {
+                        type: 'en',
+                        name: nameEn,
+                        kana: allSearchKana,
+                        source: source,
+                        jpLabel: jpLabel
+                    });
+                });
+
+                addEdition(group, {
+                    track: track,
+                    fieldType: fieldType,
+                    direction: direction,
+                    distance: distance,
+                    isPrimary: isPrimary,
+                    source: source,
+                    grade: grade,
+                    note: (!isPrimary && note) ? note : (isPrimary ? '通常開催' : '')
+                });
             }
 
             jraData.forEach(row => addExternalRow(row, 'jra'));
             narData.forEach(row => addExternalRow(row, 'nar'));
             overseasData.forEach(row => addExternalRow(row, 'overseas'));
 
-            allRaceList = [
-                ...umaList,
-                ...externalPrimaryList,
-                ...externalSecondaryList
-            ];
+            // Step C: Finalize group metadata and edition ordering
+            allRaceGroups = [];
+            const nameSet = new Set();
+
+            groupMap.forEach(group => {
+                if (group.nameVariants.length === 0) return;
+                group.primarySource = group.hasUma ? 'uma' : group.extSource;
+                group.primaryGrade = group.hasUma ? group.umaGrade : group.extGrade;
+                group.defaultName = group.nameVariants[0].name;
+
+                group.editions.sort((a, b) => {
+                    const aRank = a.source === 'uma' ? 0 : (a.isPrimary ? 1 : 2);
+                    const bRank = b.source === 'uma' ? 0 : (b.isPrimary ? 1 : 2);
+                    return aRank - bRank;
+                });
+
+                group.nameVariants.forEach(v => {
+                    const norm = normalizeText((v.name || '').trim());
+                    if (norm) nameSet.add(norm);
+                });
+
+                allRaceGroups.push(group);
+            });
+
+            registeredRaceNameSet = nameSet;
+            validateAllInputs();
             setupRaceNameSuggestion();
+
+            if (!hasUserEditedLine1 && !activeRaceGroup) {
+                const normDefault = normalizeText((state.textLine1 || '').trim());
+                const initialGroup = allRaceGroups.find(g => g.nameVariants.some(v => normalizeText(v.name) === normDefault));
+                if (initialGroup) {
+                    const initialEdition = initialGroup.editions.find(ed => (
+                        ed.track === state.detailCourse &&
+                        ed.fieldType === state.detailFieldType &&
+                        ed.distance === state.detailDist
+                    )) || initialGroup.editions[0] || null;
+                    renderRaceVariantPanel(initialGroup, state.textLine1, initialEdition);
+                }
+            }
         } catch (err) {
             console.warn('Could not load race lists:', err);
         }
@@ -1207,30 +2175,146 @@ document.addEventListener('DOMContentLoaded', () => {
     function setupRaceNameSuggestion() {
         if (!textLine1Input || !raceSuggestionsBox || !clearRaceInputBtn) return;
 
-        function getMatchingRaces(keyword) {
-            if (!keyword || allRaceList.length === 0) return [];
+        function getMatchingRaceGroups(keyword) {
+            if (!keyword || allRaceGroups.length === 0) return [];
             const normalizedKw = normalizeText(keyword);
-            const rawMatches = allRaceList.filter(item => {
-                const nameLower = item.name.toLowerCase();
-                const subNameLower = item.subName ? item.subName.toLowerCase() : '';
-                const kanaLower = item.kana ? item.kana.toLowerCase() : '';
-                if (nameLower.includes(keyword) || subNameLower.includes(keyword) || kanaLower.includes(keyword)) return true;
-                if (normalizedKw) {
-                    if (normalizeText(item.name).includes(normalizedKw)) return true;
-                    if (item.subName && normalizeText(item.subName).includes(normalizedKw)) return true;
-                    if (item.kana && normalizeText(item.kana).includes(normalizedKw)) return true;
+            const isEnMode = currentLang === 'en';
+
+            function variantMatchTier(v) {
+                const nameLower = v.name.toLowerCase();
+                const normName = normalizeText(v.name);
+                if (nameLower === keyword || (normalizedKw && normName === normalizedKw)) return 0;
+                if (nameLower.startsWith(keyword) || (normalizedKw && normName.startsWith(normalizedKw))) return 1;
+                if (nameLower.includes(keyword) || (normalizedKw && normName.includes(normalizedKw))) return 2;
+                const kanaLower = (v.kana || '').toLowerCase();
+                if (kanaLower.includes(keyword) || (normalizedKw && normalizeText(v.kana || '').includes(normalizedKw))) return 3;
+                return 4;
+            }
+
+            function variantTypeRank(v) {
+                if (isEnMode) {
+                    if (v.type === 'en') return 0;
+                    if (v.type === 'uma') return 1;
+                    if (v.type === 'base') return 2;
+                    return 3;
                 }
-                return false;
+                if (v.type === 'uma') return 0;
+                if (v.type === 'base') return 1;
+                if (v.type === 'official') return 2;
+                return 3;
+            }
+
+            const matchedResults = [];
+
+            allRaceGroups.forEach(group => {
+                let bestVariant = null;
+                let bestTier = 99;
+                let bestRank = 99;
+                let bestJpLiteralVariant = null;
+                let bestJpLiteralTier = 99;
+                let bestJpLiteralRank = 99;
+
+                group.nameVariants.forEach(v => {
+                    const tier = variantMatchTier(v);
+                    if (tier > 3) return;
+                    const rank = variantTypeRank(v);
+                    if (tier < bestTier || (tier === bestTier && rank < bestRank)) {
+                        bestTier = tier;
+                        bestRank = rank;
+                        bestVariant = v;
+                    }
+                    if (!isEnMode && v.type !== 'en' && tier <= 2) {
+                        if (tier < bestJpLiteralTier || (tier === bestJpLiteralTier && rank < bestJpLiteralRank)) {
+                            bestJpLiteralTier = tier;
+                            bestJpLiteralRank = rank;
+                            bestJpLiteralVariant = v;
+                        }
+                    }
+                });
+
+                if (!isEnMode) {
+                    // Prefer Japanese notation whenever a Japanese name also literally matches (unless the English name is an exact match)
+                    if (bestVariant && bestVariant.type === 'en' && bestTier > 0 && bestJpLiteralVariant) {
+                        bestVariant = bestJpLiteralVariant;
+                        bestTier = bestJpLiteralTier;
+                    }
+                }
+
+                // Edition note match (e.g., "京都代替", "2024年", or localized "Alt. Kyoto")
+                let matchedEdition = group.editions[0] || null;
+                let editionNoteMatched = false;
+                if (group.editions.length > 0) {
+                    const noteHit = group.editions.find(ed => {
+                        if (!ed.note || ed.note === '通常開催') return false;
+                        if (ed.note.toLowerCase().includes(keyword) || (normalizedKw && normalizeText(ed.note).includes(normalizedKw))) {
+                            return true;
+                        }
+                        if (isEnMode) {
+                            const localizedNote = localizeEditionNote(ed.note, 'en').toLowerCase();
+                            return localizedNote.includes(keyword);
+                        }
+                        return false;
+                    });
+                    if (noteHit) {
+                        matchedEdition = noteHit;
+                        editionNoteMatched = true;
+                        if (bestTier > 3) {
+                            bestTier = 3;
+                            bestVariant = group.nameVariants[0];
+                        }
+                    }
+                }
+
+                if (!bestVariant) return;
+
+                if (isEnMode) {
+                    if (bestVariant.type !== 'en') {
+                        const firstEnVariant = group.nameVariants.find(v => v.type === 'en');
+                        if (firstEnVariant) {
+                            bestVariant = firstEnVariant;
+                        }
+                    }
+                } else {
+                    // Hybrid Rule (Option 4): If query already matches Umamusume name itself, keep Umamusume name as headline
+                    const defaultVar = group.nameVariants[0];
+                    const defaultTier = variantMatchTier(defaultVar);
+                    if (group.hasUma && defaultTier <= 2 && !editionNoteMatched) {
+                        bestVariant = defaultVar;
+                        bestTier = defaultTier;
+                    }
+                }
+
+                matchedResults.push({
+                    group,
+                    matchedVariant: bestVariant,
+                    matchedEdition,
+                    bestTier,
+                    hasEn: group.nameVariants.some(v => v.type === 'en')
+                });
             });
 
-            // 優先順位: 1. race_list.csv (uma) かつ isPrimary -> 2. 他CSVのisPrimary=true -> 3. isPrimary=false (過去・代替開催)
-            return rawMatches.sort((a, b) => {
-                const aPri = a.isPrimary !== false ? 0 : 1;
-                const bPri = b.isPrimary !== false ? 0 : 1;
-                if (aPri !== bPri) return aPri - bPri;
-                const aSrc = a.source === 'uma' ? 0 : 1;
-                const bSrc = b.source === 'uma' ? 0 : 1;
-                return aSrc - bSrc;
+            function sourceOrder(src) {
+                if (src === 'uma') return 0;
+                if (src === 'jra') return 1;
+                if (src === 'nar') return 2;
+                return 3;
+            }
+
+            // 優先順位: ENモードは英語表記あり優先 -> ウマ娘データ優先 -> 一致度 -> 出典順
+            return matchedResults.sort((a, b) => {
+                if (isEnMode) {
+                    const aEn = a.hasEn ? 0 : 1;
+                    const bEn = b.hasEn ? 0 : 1;
+                    if (aEn !== bEn) return aEn - bEn;
+                }
+
+                const aUma = a.group.hasUma ? 0 : 1;
+                const bUma = b.group.hasUma ? 0 : 1;
+                if (aUma !== bUma) return aUma - bUma;
+
+                if (a.bestTier !== b.bestTier) return a.bestTier - b.bestTier;
+
+                return sourceOrder(a.group.primarySource) - sourceOrder(b.group.primarySource);
             });
         }
 
@@ -1242,13 +2326,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
             clearRaceInputBtn.style.display = keyword ? 'block' : 'none';
 
-            if (!keyword || allRaceList.length === 0) {
+            if (!keyword || allRaceGroups.length === 0) {
                 raceSuggestionsBox.style.display = 'none';
                 validateAllInputs();
                 return;
             }
 
-            const matches = getMatchingRaces(keyword).slice(0, 5);
+            const matches = getMatchingRaceGroups(keyword).slice(0, 15);
 
             if (matches.length === 0) {
                 raceSuggestionsBox.style.display = 'none';
@@ -1257,22 +2341,48 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             raceSuggestionsBox.style.display = 'block';
-            matches.forEach(match => {
+            matches.forEach(entry => {
+                const { group, matchedVariant, matchedEdition } = entry;
                 const div = document.createElement('div');
                 div.className = 'suggestion-item';
 
-                const mappedGrade = mapCsvGradeToUiGrade(match.grade, match.source);
-                const gradeClass = getGradeBadgeClass(match.grade);
-                const badgeHtml = mappedGrade ? `<span class="suggestion-grade-badge grade-${gradeClass}">${mappedGrade}</span>` : '';
-                const dispName = match.displayName || match.name;
-                const raceInfoText = [match.track, match.fieldType, match.direction, match.distance].filter(Boolean).join(' ');
-                const noteText = (!match.isPrimary && match.note) ? match.note : '';
+                const mappedGrade = mapCsvGradeToUiGrade(group.primaryGrade, group.primarySource);
+                const gradeClass = getGradeBadgeClass(group.primaryGrade);
+                const badgeHtml = mappedGrade ? `<span class="suggestion-grade-badge grade-${gradeClass}">${escapeHtml(mappedGrade)}</span>` : '';
 
-                const mobileInfoHtml = raceInfoText ? `<span class="suggestion-sub-value suggestion-info-mobile">${raceInfoText}</span>` : '';
-                const mobileNoteHtml = noteText ? `<span class="suggestion-sub-value suggestion-note-mobile">${noteText}</span>` : '';
+                const suffixText = matchedVariant.type === 'en'
+                    ? (currentLang === 'en'
+                        ? ` (${matchedVariant.jpLabel || group.defaultName})`
+                        : `（${matchedVariant.jpLabel || group.defaultName}）`)
+                    : '';
+                const dispName = matchedVariant.name + suffixText;
+                const safeDispName = escapeHtml(dispName);
+                const safeMainName = escapeHtml(matchedVariant.name);
+                const suffixHtml = suffixText
+                    ? `<span class="suggestion-race-suffix">${escapeHtml(suffixText)}</span>`
+                    : '';
 
-                const desktopInfoSpan = raceInfoText ? `<span class="suggestion-sub-value">${raceInfoText}</span>` : '';
-                const desktopNoteSpan = noteText ? `<span class="suggestion-sub-value suggestion-note-desktop">${noteText}</span>` : '';
+                const raceInfoText = matchedEdition ? formatEditionSummary(matchedEdition, currentLang) : '';
+                const safeRaceInfo = escapeHtml(raceInfoText);
+
+                const metaParts = [];
+                if (matchedEdition && !matchedEdition.isPrimary && matchedEdition.note) {
+                    metaParts.push(localizeEditionNote(matchedEdition.note, currentLang));
+                }
+                if (group.nameVariants.length > 1) {
+                    metaParts.push(t('metaMoreNotations', group.nameVariants.length - 1));
+                }
+                if (group.editions.length > 1) {
+                    metaParts.push(t('metaMoreEditions', group.editions.length - 1));
+                }
+                const metaText = metaParts.join(t('metaSeparator'));
+                const safeMetaText = escapeHtml(metaText);
+
+                const mobileInfoHtml = safeRaceInfo ? `<span class="suggestion-sub-value suggestion-info-mobile">${safeRaceInfo}</span>` : '';
+                const mobileNoteHtml = safeMetaText ? `<span class="suggestion-sub-value suggestion-note-mobile">${safeMetaText}</span>` : '';
+
+                const desktopInfoSpan = safeRaceInfo ? `<span class="suggestion-sub-value">${safeRaceInfo}</span>` : '';
+                const desktopNoteSpan = safeMetaText ? `<span class="suggestion-sub-value suggestion-note-desktop">${safeMetaText}</span>` : '';
                 const desktopInfoHtml = (desktopInfoSpan || desktopNoteSpan)
                     ? `<div class="suggestion-info-desktop">${desktopInfoSpan}${desktopNoteSpan}</div>`
                     : '';
@@ -1282,7 +2392,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <div class="suggestion-main-row">
                             ${badgeHtml}
                             <div class="suggestion-title-col">
-                                <span class="suggestion-race-name">${dispName}</span>
+                                <span class="suggestion-race-name" title="${safeDispName}">${safeMainName}${suffixHtml}</span>
                                 ${mobileInfoHtml}
                                 ${mobileNoteHtml}
                             </div>
@@ -1302,7 +2412,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 div.addEventListener('click', (e) => {
                     e.preventDefault();
                     e.stopPropagation();
-                    selectRaceSuggestion(match);
+                    selectRaceGroup(group, matchedVariant, matchedEdition);
                 });
                 raceSuggestionsBox.appendChild(div);
             });
@@ -1310,7 +2420,21 @@ document.addEventListener('DOMContentLoaded', () => {
             validateAllInputs();
         }
 
+        if (typeof window !== 'undefined') {
+            window._rerenderRaceSuggestions = () => {
+                renderRaceSuggestions(textLine1Input.value);
+            };
+        }
+
         textLine1Input.addEventListener('input', (e) => {
+            hasUserEditedLine1 = true;
+            if (activeRaceGroup) {
+                const normVal = normalizeText(e.target.value.trim());
+                const stillMatchesGroup = normVal && activeRaceGroup.nameVariants.some(v => normalizeText(v.name) === normVal);
+                if (!stillMatchesGroup) {
+                    hideRaceVariantPanel();
+                }
+            }
             renderRaceSuggestions(e.target.value);
         });
 
@@ -1328,9 +2452,10 @@ document.addEventListener('DOMContentLoaded', () => {
             if (e.key === 'Enter') {
                 e.preventDefault();
                 const keyword = textLine1Input.value.toLowerCase().trim();
-                const matches = getMatchingRaces(keyword);
+                const matches = getMatchingRaceGroups(keyword);
                 if (matches.length === 1) {
-                    selectRaceSuggestion(matches[0]);
+                    const entry = matches[0];
+                    selectRaceGroup(entry.group, entry.matchedVariant, entry.matchedEdition);
                 } else {
                     raceSuggestionsBox.innerHTML = '';
                     raceSuggestionsBox.style.display = 'none';
@@ -1340,15 +2465,23 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         clearRaceInputBtn.addEventListener('click', () => {
+            hasUserEditedLine1 = true;
             textLine1Input.value = '';
             state.textLine1 = '';
             updateLine1CharCount();
             clearRaceInputBtn.style.display = 'none';
             raceSuggestionsBox.innerHTML = '';
             raceSuggestionsBox.style.display = 'none';
+            hideRaceVariantPanel();
             textLine1Input.focus();
             validateAllInputs();
         });
+
+        if (closeVariantPanelBtn) {
+            closeVariantPanelBtn.addEventListener('click', () => {
+                hideRaceVariantPanel();
+            });
+        }
 
         document.addEventListener('click', (e) => {
             if (!textLine1Input.contains(e.target) && !raceSuggestionsBox.contains(e.target) && !clearRaceInputBtn.contains(e.target)) {
@@ -1374,41 +2507,23 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    function selectRaceSuggestion(match) {
-        textLine1Input.value = match.name;
-        state.textLine1 = match.name;
+    function selectRaceGroup(group, selectedVariant, selectedEdition) {
+        hasUserEditedLine1 = true;
+        const chosenName = selectedVariant ? selectedVariant.name : group.defaultName;
+        textLine1Input.value = chosenName;
+        state.textLine1 = chosenName;
         updateLine1CharCount();
         raceSuggestionsBox.innerHTML = '';
         raceSuggestionsBox.style.display = 'none';
         clearRaceInputBtn.style.display = 'block';
 
-        // Update Course, FieldType, Direction, Distance (Keep Weather and Condition untouched)
-        if (match.track) {
-            checkRestoreFromObihiro(match.track, false);
-            state.detailCourse = match.track;
-            updateSelectMatching('courseSelect', 'courseInput', match.track);
-            flashElement(document.getElementById('courseSelect'));
+        if (selectedEdition) {
+            applyRaceEdition(selectedEdition);
+        } else {
+            validateAllInputs();
         }
 
-        if (match.fieldType) {
-            state.detailFieldType = match.fieldType;
-            updateSelectMatching('fieldTypeSelect', 'fieldTypeInput', match.fieldType);
-            flashElement(document.getElementById('fieldTypeSelect'));
-        }
-
-        if (match.direction) {
-            state.detailDirection = match.direction;
-            updateSelectMatching('directionSelect', null, match.direction);
-            flashElement(document.getElementById('directionSelect'));
-        }
-
-        if (match.distance) {
-            state.detailDist = match.distance;
-            updateSelectMatching('distSelect', 'distInput', match.distance, 'distCustomWrapper');
-            flashElement(document.getElementById('distSelect'));
-        }
-
-        syncLine2FromDetails();
+        renderRaceVariantPanel(group, chosenName, selectedEdition);
         textLine1Input.blur();
     }
 
@@ -1764,7 +2879,7 @@ document.addEventListener('DOMContentLoaded', () => {
             file.type === 'image/heif';
 
         if (!isHeic && file.type && !file.type.startsWith('image/')) {
-            showToast('画像ファイルを選択してください');
+            showToast(t('toastSelectImage'));
             return;
         }
 
@@ -1796,7 +2911,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 imgScaleVal.textContent = '100%';
             }
             renderCanvasSafe(50);
-            showToast('画像を読み込みました');
+            showToast(t('toastImageLoaded'));
             scrollToRaceName();
         };
 
@@ -1804,13 +2919,13 @@ document.addEventListener('DOMContentLoaded', () => {
             URL.revokeObjectURL(objectUrl);
 
             if (isHeic) {
-                showToast('HEIC画像を変換中...', 4000);
+                showToast(t('toastConvertingHeic'), 4000);
                 try {
                     const converter = (typeof HeicTo !== 'undefined') ? HeicTo :
                                       (typeof heicTo !== 'undefined') ? heicTo :
                                       (window.HeicTo || window.heicTo || null);
                     if (!converter) {
-                        showToast('HEIC画像の変換に対応していません。JPEG/PNG画像をご利用ください');
+                        showToast(t('toastHeicUnsupported'));
                         return;
                     }
 
@@ -1824,10 +2939,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     readBlobAndRender(targetBlob);
                 } catch (err) {
                     console.error('HEIC conversion error:', err);
-                    showToast('HEIC画像の変換に対応していません。JPEG/PNG形式をお試しください', 4000);
+                    showToast(t('toastHeicUnsupportedTry'), 4000);
                 }
             } else {
-                showToast('画像の読み込みに失敗しました');
+                showToast(t('toastImageLoadFailed'));
             }
         };
 
@@ -1849,7 +2964,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     imgScaleVal.textContent = '100%';
                 }
                 renderCanvasSafe(50);
-                showToast('画像を読み込みました');
+                showToast(t('toastImageLoaded'));
                 if (typeof scrollToRaceName === 'function') {
                     scrollToRaceName();
                 } else if (textLine1Input) {
@@ -1893,7 +3008,7 @@ document.addEventListener('DOMContentLoaded', () => {
         pasteImgBtn.addEventListener('click', async () => {
             try {
                 if (!navigator.clipboard || !navigator.clipboard.read) {
-                    showToast('お使いのブラウザはクリップボードの読み取りに対応していません');
+                    showToast(t('toastClipboardReadUnsupported'));
                     return;
                 }
                 const clipboardItems = await navigator.clipboard.read();
@@ -1910,11 +3025,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
 
                 if (!imageFound) {
-                    showToast('クリップボードに画像が見つかりませんでした');
+                    showToast(t('toastClipboardNoImage'));
                 }
             } catch (err) {
                 console.error(err);
-                showToast('クリップボードの画像読み取りに失敗しました（権限が必要です）');
+                showToast(t('toastClipboardReadFailed'));
             }
         });
     }
@@ -1922,24 +3037,24 @@ document.addEventListener('DOMContentLoaded', () => {
     if (rotateImgLeftBtn) {
         rotateImgLeftBtn.addEventListener('click', () => {
             if (!state.bgImage) {
-                showToast('回転する画像が選択されていません');
+                showToast(t('toastNoImageToRotate'));
                 return;
             }
             state.imgRotation = (state.imgRotation + 270) % 360;
             renderCanvas();
-            showToast(`画像を ${state.imgRotation}° 回転しました`);
+            showToast(t('toastImageRotated', state.imgRotation));
         });
     }
 
     if (rotateImgRightBtn) {
         rotateImgRightBtn.addEventListener('click', () => {
             if (!state.bgImage) {
-                showToast('回転する画像が選択されていません');
+                showToast(t('toastNoImageToRotate'));
                 return;
             }
             state.imgRotation = (state.imgRotation + 90) % 360;
             renderCanvas();
-            showToast(`画像を ${state.imgRotation}° 回転しました`);
+            showToast(t('toastImageRotated', state.imgRotation));
         });
     }
 
@@ -1956,7 +3071,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 imgScaleVal.textContent = '100%';
             }
             renderCanvasSafe(50);
-            showToast('選択中の画像をリセットしました');
+            showToast(t('toastImageReset'));
         });
     }
 
@@ -1974,7 +3089,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (redrawBtn) {
         redrawBtn.addEventListener('click', () => {
             renderCanvasSafe(0);
-            showToast('キャンバスを再描画しました');
+            showToast(t('toastCanvasRedrawn'));
         });
     }
 
@@ -2008,7 +3123,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
             const rawPreset = chip.getAttribute('data-preset') || '';
-            const raceName = rawPreset;
+            const presetEn = chip.getAttribute('data-preset-en') || '';
+            const raceName = (currentLang === 'en' && presetEn) ? presetEn : rawPreset;
+            hasUserEditedLine1 = true;
             textLine1Input.value = raceName;
             state.textLine1 = raceName;
             updateLine1CharCount();
@@ -2036,7 +3153,25 @@ document.addEventListener('DOMContentLoaded', () => {
                 flashElement(document.getElementById('distSelect'));
 
                 syncLine2FromDetails();
+
+                const normRawPreset = normalizeText(rawPreset);
+                const normRaceName = normalizeText(raceName);
+                const matchedGroup = allRaceGroups.find(g => g.nameVariants.some(v => {
+                    const nv = normalizeText(v.name);
+                    return nv === normRawPreset || nv === normRaceName;
+                }));
+                if (matchedGroup) {
+                    const matchedEd = matchedGroup.editions.find(ed => (
+                        ed.track === presetData.course &&
+                        ed.fieldType === presetData.fieldType &&
+                        ed.distance === presetData.dist
+                    )) || matchedGroup.editions[0] || null;
+                    renderRaceVariantPanel(matchedGroup, raceName, matchedEd);
+                } else {
+                    hideRaceVariantPanel();
+                }
             } else {
+                hideRaceVariantPanel();
                 validateAllInputs();
             }
         });
@@ -2048,11 +3183,11 @@ document.addEventListener('DOMContentLoaded', () => {
             if (state.isCanvasLocked) {
                 if (canvasCard) canvasCard.classList.add('canvas-locked');
                 if (canvasLockToggle) canvasLockToggle.classList.add('is-locked');
-                showToast('キャンバス操作をロックしました');
+                showToast(t('toastCanvasLocked'));
             } else {
                 if (canvasCard) canvasCard.classList.remove('canvas-locked');
                 if (canvasLockToggle) canvasLockToggle.classList.remove('is-locked');
-                showToast('キャンバス操作のロックを解除しました');
+                showToast(t('toastCanvasUnlocked'));
             }
         });
     }
@@ -2194,7 +3329,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         validateAllInputs();
-        showToast('設定をリセットしました');
+        showToast(t('toastSettingsReset'));
     });
 
     // GIF Seekbar Animation Helper (3.5s loop)
@@ -2238,14 +3373,19 @@ document.addEventListener('DOMContentLoaded', () => {
         [shareStep1, shareStepGif].forEach(el => {
             if (el) el.style.display = 'none';
         });
-        if (stepEl) stepEl.style.display = 'block';
+        if (stepEl) stepEl.style.display = 'flex';
+    }
+
+    function closeShareModal() {
+        stopGifSeekbarAnimation();
+        shareModal.classList.remove('open');
     }
 
     // Generate Button & Modal Logic
     if (generateBtn) {
         generateBtn.addEventListener('click', () => {
             if (isNgWordDetected) {
-                showToast('エラーが発生しました');
+                showToast(t('errGeneric'));
                 return;
             }
 
@@ -2253,7 +3393,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const dataUrl = canvas.toDataURL('image/png');
             shareImagePreview.src = dataUrl;
 
-            const tweetText = encodeURIComponent(`「${state.textLine1}」のレース名カットを作成しました！\n#ウマ娘 #劇場版レース名メーカー\n`);
+            const tweetText = encodeURIComponent(t('tweetStatic', state.textLine1));
             const tweetUrl = `https://twitter.com/intent/tweet?text=${tweetText}`;
             twitterShareBtn.href = tweetUrl;
 
@@ -2263,16 +3403,21 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (closeModalBtn) {
-        closeModalBtn.addEventListener('click', () => {
-            stopGifSeekbarAnimation();
-            shareModal.classList.remove('open');
-        });
+        closeModalBtn.addEventListener('click', closeShareModal);
+    }
+    if (closeModalHeaderBtn) {
+        closeModalHeaderBtn.addEventListener('click', closeShareModal);
     }
 
     shareModal.addEventListener('click', (e) => {
         if (e.target === shareModal) {
-            stopGifSeekbarAnimation();
-            shareModal.classList.remove('open');
+            closeShareModal();
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && shareModal && shareModal.classList.contains('open')) {
+            closeShareModal();
         }
     });
 
@@ -2286,7 +3431,7 @@ document.addEventListener('DOMContentLoaded', () => {
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
-            showToast('画像をダウンロードしました');
+            showToast(t('toastImageDownloaded'));
         });
     }
 
@@ -2295,21 +3440,21 @@ document.addEventListener('DOMContentLoaded', () => {
             try {
                 canvas.toBlob(async (blob) => {
                     if (!blob) {
-                        showToast('画像のコピーに失敗しました');
+                        showToast(t('toastImageCopyFailed'));
                         return;
                     }
                     try {
                         const item = new ClipboardItem({ 'image/png': blob });
                         await navigator.clipboard.write([item]);
-                        showToast('画像をクリップボードにコピーしました');
+                        showToast(t('toastImageCopied'));
                     } catch (err) {
                         console.error('Clipboard write error:', err);
-                        showToast('クリップボードへのコピーに対応していません');
+                        showToast(t('toastClipboardCopyUnsupported'));
                     }
                 }, 'image/png');
             } catch (err) {
                 console.error(err);
-                showToast('クリップボードへのコピーに対応していません');
+                showToast(t('toastClipboardCopyUnsupported'));
             }
         });
     }
@@ -2317,15 +3462,15 @@ document.addEventListener('DOMContentLoaded', () => {
     // GIF Animation Generation
     async function generateGif() {
         if (isNgWordDetected) {
-            showToast('エラーが発生しました');
+            showToast(t('errGeneric'));
             return;
         }
         if (!state.textLine1) {
-            showToast('1行目のレース名を入力してください');
+            showToast(t('toastEnterRaceName'));
             return;
         }
         if (typeof GIF === 'undefined') {
-            showToast('GIFライブラリの読み込みに失敗しました');
+            showToast(t('toastGifLibLoadFailed'));
             return;
         }
 
@@ -2337,9 +3482,11 @@ document.addEventListener('DOMContentLoaded', () => {
         if (gifPreview) gifPreview.src = '';
 
         // Open modal immediately in loading state
-        if (gifModalTitle) gifModalTitle.textContent = 'GIFアニメを生成中...';
+        if (gifModalTitle) gifModalTitle.textContent = t('modalGifGeneratingTitle');
         if (gifLoadingState) gifLoadingState.style.display = 'flex';
         if (gifResultState) gifResultState.style.display = 'none';
+        if (gifTwitterShareBtn) gifTwitterShareBtn.style.display = 'none';
+        if (downloadGifBtn) downloadGifBtn.style.display = 'none';
         showModalStep(shareStepGif);
         shareModal.classList.add('open');
 
@@ -2355,7 +3502,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const blob = new Blob([workerText], { type: 'application/javascript' });
                 workerUrl = URL.createObjectURL(blob);
             } catch (e) {
-                throw new Error('ワーカーの読み込みに失敗しました。ネットワーク接続を確認してください');
+                throw new Error(t('toastGifWorkerLoadFailed'));
             }
 
             const origLine1 = state.textLine1;
@@ -2412,15 +3559,17 @@ document.addEventListener('DOMContentLoaded', () => {
                 currentGifBlobUrl = URL.createObjectURL(blob);
 
                 // Set tweet URL for share button
-                const tweetText = encodeURIComponent(`「${origLine1}」のレース名カットGIFを作成しました！\n#ウマ娘 #劇場版レース名メーカー\n`);
+                const tweetText = encodeURIComponent(t('tweetGif', origLine1));
                 const tweetUrl = `https://twitter.com/intent/tweet?text=${tweetText}`;
                 if (gifTwitterShareBtn) gifTwitterShareBtn.href = tweetUrl;
 
                 // Switch modal to result state
                 if (gifPreview) gifPreview.src = currentGifBlobUrl;
-                if (gifModalTitle) gifModalTitle.textContent = 'GIFアニメが完成しました！';
+                if (gifModalTitle) gifModalTitle.textContent = t('modalGifDoneTitle');
                 if (gifLoadingState) gifLoadingState.style.display = 'none';
                 if (gifResultState) gifResultState.style.display = 'block';
+                if (gifTwitterShareBtn) gifTwitterShareBtn.style.display = 'inline-flex';
+                if (downloadGifBtn) downloadGifBtn.style.display = 'inline-flex';
 
                 startGifSeekbarAnimation();
                 generateGifBtn.disabled = false;
@@ -2432,7 +3581,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 stopGifSeekbarAnimation();
                 shareModal.classList.remove('open');
                 generateGifBtn.disabled = false;
-                showToast('GIF生成に失敗しました');
+                showToast(t('toastGifGenFailed'));
             });
 
             gif.render();
@@ -2442,7 +3591,7 @@ document.addEventListener('DOMContentLoaded', () => {
             stopGifSeekbarAnimation();
             shareModal.classList.remove('open');
             generateGifBtn.disabled = false;
-            showToast(err.message || 'GIF生成に失敗しました');
+            showToast(err.message || t('toastGifGenFailed'));
         }
     }
 
@@ -2456,15 +3605,15 @@ document.addEventListener('DOMContentLoaded', () => {
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
-            showToast('GIFアニメをダウンロードしました');
+            showToast(t('toastGifDownloaded'));
         });
     }
 
     if (closeGifModalBtn) {
-        closeGifModalBtn.addEventListener('click', () => {
-            stopGifSeekbarAnimation();
-            shareModal.classList.remove('open');
-        });
+        closeGifModalBtn.addEventListener('click', closeShareModal);
+    }
+    if (closeGifModalHeaderBtn) {
+        closeGifModalHeaderBtn.addEventListener('click', closeShareModal);
     }
 
     if (generateGifBtn) {
@@ -2474,7 +3623,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initialize App & Async Data
     loadNgWords();
     loadRaceList();
-    loadRacecourseList();
+    loadOptionList();
 
     if (document.fonts) {
         document.fonts.ready.then(() => {
