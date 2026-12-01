@@ -927,7 +927,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function checkObihiroSpecial() {
         // 1. コース種別 (ばんえい)
         state.detailFieldType = 'ばんえい';
-        updateSelectMatching('fieldTypeSelect', 'fieldTypeInput', 'ばんえい', null, fieldTypeCharHint);
+        updateSelectMatching('fieldTypeSelect', 'fieldTypeInput', 'ばんえい', null, 'fieldTypeCharHint');
         flashElement(document.getElementById('fieldTypeSelect'));
 
         // 2. 回り (直線)
@@ -974,7 +974,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (restoreAllFields) {
                     if (savedPreObihiroDetails.fieldType) {
                         state.detailFieldType = savedPreObihiroDetails.fieldType;
-                        updateSelectMatching('fieldTypeSelect', 'fieldTypeInput', savedPreObihiroDetails.fieldType, null, fieldTypeCharHint);
+                        updateSelectMatching('fieldTypeSelect', 'fieldTypeInput', savedPreObihiroDetails.fieldType, null, 'fieldTypeCharHint');
                         flashElement(document.getElementById('fieldTypeSelect'));
                     }
                     if (savedPreObihiroDetails.direction) {
@@ -1113,9 +1113,14 @@ document.addEventListener('DOMContentLoaded', () => {
         const selectEl = document.getElementById(selectId);
         const inputEl = document.getElementById(inputId);
         const wrapperEl = wrapperId ? document.getElementById(wrapperId) : null;
-        const hintEl = hintId ? document.getElementById(hintId) : null;
         if (!selectEl) return;
         const boxEl = selectEl.closest('.detail-item-box');
+        const defaultHintId = selectId === 'courseSelect'
+            ? 'courseCharHint'
+            : (selectId === 'fieldTypeSelect' ? 'fieldTypeCharHint' : null);
+        const hintEl = hintId
+            ? (typeof hintId === 'string' ? document.getElementById(hintId) : hintId)
+            : (defaultHintId ? document.getElementById(defaultHintId) : (boxEl ? boxEl.querySelector('.input-char-hint') : null));
 
         const category = selectId === 'courseSelect' ? 'course' : (selectId === 'fieldTypeSelect' ? 'fieldType' : null);
         const localizedInputVal = (category && val) ? localizeDetailValue(category, val, currentLang) : val;
@@ -1831,13 +1836,13 @@ document.addEventListener('DOMContentLoaded', () => {
         if (edition.track) {
             checkRestoreFromObihiro(edition.track, false);
             state.detailCourse = edition.track;
-            updateSelectMatching('courseSelect', 'courseInput', edition.track);
+            updateSelectMatching('courseSelect', 'courseInput', edition.track, null, 'courseCharHint');
             flashElement(document.getElementById('courseSelect'));
         }
 
         if (edition.fieldType) {
             state.detailFieldType = edition.fieldType;
-            updateSelectMatching('fieldTypeSelect', 'fieldTypeInput', edition.fieldType);
+            updateSelectMatching('fieldTypeSelect', 'fieldTypeInput', edition.fieldType, null, 'fieldTypeCharHint');
             flashElement(document.getElementById('fieldTypeSelect'));
         }
 
@@ -2498,7 +2503,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     e.stopPropagation();
                     if (fieldTypeSelect) {
                         state.detailFieldType = '障害';
-                        updateSelectMatching('fieldTypeSelect', 'fieldTypeInput', '障害');
+                        updateSelectMatching('fieldTypeSelect', 'fieldTypeInput', '障害', null, 'fieldTypeCharHint');
                         flashElement(fieldTypeSelect);
                         syncLine2FromDetails();
                     }
@@ -3137,11 +3142,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     checkRestoreFromObihiro(presetData.course, false);
                 }
                 state.detailCourse = presetData.course;
-                updateSelectMatching('courseSelect', 'courseInput', presetData.course);
+                updateSelectMatching('courseSelect', 'courseInput', presetData.course, null, 'courseCharHint');
                 flashElement(document.getElementById('courseSelect'));
 
                 state.detailFieldType = presetData.fieldType;
-                updateSelectMatching('fieldTypeSelect', 'fieldTypeInput', presetData.fieldType);
+                updateSelectMatching('fieldTypeSelect', 'fieldTypeInput', presetData.fieldType, null, 'fieldTypeCharHint');
                 flashElement(document.getElementById('fieldTypeSelect'));
 
                 state.detailDirection = presetData.direction;

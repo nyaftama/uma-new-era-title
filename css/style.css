@@ -30,6 +30,19 @@ textarea {
     font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
+/* 全角記号・矢印・罫線などの範囲だけ Noto Sans JP を使う定義 */
+@font-face {
+    font-family: "Noto JP Symbols";
+    src: local("Noto Sans JP"), local("NotoSansJP-Regular");
+    unicode-range: U+2000-206F, U+2190-21FF, U+2200-22FF, U+2500-257F, U+3000-303F, U+FF00-FFEF;
+}
+
+input[type="text"] {
+    font-family: "Noto JP Symbols", "Noto Sans Mono", "Noto Sans JP", monospace;
+    font-feature-settings: "palt" 0;
+    -webkit-font-feature-settings: "palt" 0;
+}
+
 body {
     font-feature-settings: "palt";
     -webkit-font-feature-settings: "palt";
@@ -400,8 +413,6 @@ label.form-label.form-label-flex {
     background: #fff;
     color: #333;
     transition: var(--transition);
-    font-feature-settings: "palt";
-    -webkit-font-feature-settings: "palt";
 }
 
 #textLine1 {
