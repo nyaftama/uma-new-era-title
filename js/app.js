@@ -24,8 +24,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const browserLang = (
             typeof navigator !== 'undefined' &&
-            Array.isArray(navigator.languages) &&
-            navigator.languages.length > 0
+                Array.isArray(navigator.languages) &&
+                navigator.languages.length > 0
                 ? navigator.languages[0]
                 : (typeof navigator !== 'undefined' ? navigator.language : '')
         ) || 'ja';
@@ -1183,6 +1183,139 @@ document.addEventListener('DOMContentLoaded', () => {
         flashTimeouts.set(target, timerId);
     }
 
+    function attachCustomScrollbar(scrollEl, variantClass = '') {
+        if (!scrollEl || scrollEl._customScrollbarTrack) return;
+        const parent = scrollEl.parentNode;
+        if (!parent || typeof parent.insertBefore !== 'function') return;
+
+        const track = document.createElement('div');
+        track.className = `custom-scrollbar-track ${variantClass}`.trim();
+        track.setAttribute('aria-hidden', 'true');
+
+        const thumb = document.createElement('div');
+        thumb.className = 'custom-scrollbar-thumb';
+        track.appendChild(thumb);
+
+        parent.insertBefore(track, scrollEl.nextSibling || null);
+
+        let isDragging = false;
+        let dragStartY = 0;
+        let dragStartScrollTop = 0;
+        let cachedTrackH = 0;
+        let cachedThumbH = 24;
+
+        function update() {
+            const dropdownParent = parent.classList && parent.classList.contains('custom-dropdown') ? parent : null;
+            const isHidden = scrollEl.style.display === 'none'
+                || (dropdownParent && !dropdownParent.classList.contains('open'))
+                || (scrollEl.offsetHeight || 0) === 0
+                || (scrollEl.clientHeight || 0) === 0;
+
+            const scrollable = (scrollEl.scrollHeight || 0) - (scrollEl.clientHeight || 0);
+            if (isHidden || scrollable <= 1) {
+                track.style.display = 'none';
+                scrollEl.classList.remove('has-custom-scrollbar');
+                return;
+            }
+
+            scrollEl.classList.add('has-custom-scrollbar');
+            const insetY = 5;
+            const insetRight = 4;
+            const trackW = 6;
+            const trackH = Math.max(0, (scrollEl.offsetHeight || 0) - insetY * 2);
+            cachedTrackH = trackH;
+
+            track.style.top = `${(scrollEl.offsetTop || 0) + insetY}px`;
+            track.style.left = `${(scrollEl.offsetLeft || 0) + (scrollEl.offsetWidth || 0) - trackW - insetRight}px`;
+            track.style.height = `${trackH}px`;
+            track.style.display = 'block';
+
+            const ratio = scrollEl.clientHeight / scrollEl.scrollHeight;
+            const thumbH = Math.min(trackH, Math.max(24, Math.round(trackH * ratio)));
+            cachedThumbH = thumbH;
+
+            const maxThumbTop = Math.max(0, trackH - thumbH);
+            const clampedScrollTop = Math.max(0, Math.min(scrollable, scrollEl.scrollTop || 0));
+            const thumbTop = Math.round((clampedScrollTop / scrollable) * maxThumbTop);
+
+            thumb.style.height = `${thumbH}px`;
+            thumb.style.transform = `translateY(${thumbTop}px)`;
+        }
+
+        function onPointerMove(e) {
+            if (!isDragging) return;
+            const scrollable = (scrollEl.scrollHeight || 0) - (scrollEl.clientHeight || 0);
+            const maxThumbTop = Math.max(1, cachedTrackH - cachedThumbH);
+            const deltaY = e.clientY - dragStartY;
+            scrollEl.scrollTop = Math.max(0, Math.min(scrollable, dragStartScrollTop + (deltaY / maxThumbTop) * scrollable));
+        }
+
+        function stopDragging(e) {
+            if (!isDragging) return;
+            isDragging = false;
+            track.classList.remove('is-dragging');
+            if (e && track.releasePointerCapture && e.pointerId !== undefined) {
+                try { track.releasePointerCapture(e.pointerId); } catch (_) { }
+            }
+            if (typeof document !== 'undefined' && typeof document.removeEventListener === 'function') {
+                document.removeEventListener('pointermove', onPointerMove);
+                document.removeEventListener('pointerup', stopDragging);
+                document.removeEventListener('pointercancel', stopDragging);
+            }
+        }
+
+        if (typeof scrollEl.addEventListener === 'function') {
+            scrollEl.addEventListener('scroll', update, { passive: true });
+        }
+
+        if (typeof track.addEventListener === 'function') {
+            track.addEventListener('mousedown', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+            });
+
+            track.addEventListener('pointerdown', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                const scrollable = (scrollEl.scrollHeight || 0) - (scrollEl.clientHeight || 0);
+                if (scrollable <= 1) return;
+
+                if (e.target !== thumb && typeof track.getBoundingClientRect === 'function') {
+                    const rect = track.getBoundingClientRect();
+                    const clickY = e.clientY - rect.top;
+                    const maxThumbTop = Math.max(1, cachedTrackH - cachedThumbH);
+                    const targetThumbTop = Math.max(0, Math.min(maxThumbTop, clickY - cachedThumbH / 2));
+                    scrollEl.scrollTop = (targetThumbTop / maxThumbTop) * scrollable;
+                }
+
+                isDragging = true;
+                dragStartY = e.clientY;
+                dragStartScrollTop = scrollEl.scrollTop || 0;
+                track.classList.add('is-dragging');
+                if (track.setPointerCapture && e.pointerId !== undefined) {
+                    try { track.setPointerCapture(e.pointerId); } catch (_) { }
+                }
+                if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+                    document.addEventListener('pointermove', onPointerMove);
+                    document.addEventListener('pointerup', stopDragging);
+                    document.addEventListener('pointercancel', stopDragging);
+                }
+            });
+        }
+
+        if (typeof ResizeObserver !== 'undefined') {
+            const ro = new ResizeObserver(update);
+            ro.observe(scrollEl);
+        }
+
+        if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+            window.addEventListener('resize', update);
+        }
+
+        scrollEl._customScrollbarTrack = track;
+        scrollEl._updateCustomScrollbar = update;
+    }
+
     function scrollActiveItemToCenter(menu) {
         if (!menu) return;
         const activeItem = menu.querySelector('.dropdown-item.active');
@@ -1190,6 +1323,7 @@ document.addEventListener('DOMContentLoaded', () => {
             requestAnimationFrame(() => {
                 const targetScrollTop = activeItem.offsetTop - (menu.clientHeight / 2) + (activeItem.clientHeight / 2);
                 menu.scrollTop = targetScrollTop;
+                if (menu._updateCustomScrollbar) menu._updateCustomScrollbar();
             });
         }
     }
@@ -1201,6 +1335,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const dropdown = document.createElement('div');
         dropdown.className = 'custom-dropdown';
+        dropdown.classList.add('custom-dropdown');
         dropdown.id = selectEl.id + 'Dropdown';
 
         const trigger = document.createElement('button');
@@ -1313,6 +1448,9 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             updateSelectedDisplay();
+            if (menu._updateCustomScrollbar) {
+                menu._updateCustomScrollbar();
+            }
         }
 
         function updateSelectedDisplay() {
@@ -1335,11 +1473,16 @@ document.addEventListener('DOMContentLoaded', () => {
                     d.classList.remove('open');
                     d.querySelector('.dropdown-trigger')?.setAttribute('aria-expanded', 'false');
                     d.closest('.detail-item-box')?.classList.remove('is-dropdown-open');
+                    d.querySelector('.dropdown-menu')?._updateCustomScrollbar?.();
                 }
             });
             dropdown.classList.add('open');
             trigger.setAttribute('aria-expanded', 'true');
             dropdown.closest('.detail-item-box')?.classList.add('is-dropdown-open');
+            if (menu._updateCustomScrollbar) {
+                menu._updateCustomScrollbar();
+                requestAnimationFrame(() => menu._updateCustomScrollbar?.());
+            }
             scrollActiveItemToCenter(menu);
         }
 
@@ -1347,6 +1490,7 @@ document.addEventListener('DOMContentLoaded', () => {
             dropdown.classList.remove('open');
             trigger.setAttribute('aria-expanded', 'false');
             dropdown.closest('.detail-item-box')?.classList.remove('is-dropdown-open');
+            if (menu._updateCustomScrollbar) menu._updateCustomScrollbar();
         }
 
         trigger.addEventListener('click', (e) => {
@@ -1366,6 +1510,7 @@ document.addEventListener('DOMContentLoaded', () => {
         populateItems();
 
         selectEl.parentNode.insertBefore(dropdown, selectEl.nextSibling);
+        attachCustomScrollbar(menu, 'custom-scrollbar-track--dropdown');
 
         selectEl._customDropdown = dropdown;
         selectEl._updateDropdownDisplay = updateSelectedDisplay;
@@ -1393,6 +1538,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     d.classList.remove('open');
                     d.querySelector('.dropdown-trigger')?.setAttribute('aria-expanded', 'false');
                     d.closest('.detail-item-box')?.classList.remove('is-dropdown-open');
+                    d.querySelector('.dropdown-menu')?._updateCustomScrollbar?.();
                 });
             }
         });
@@ -1403,6 +1549,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     d.classList.remove('open');
                     d.querySelector('.dropdown-trigger')?.setAttribute('aria-expanded', 'false');
                     d.closest('.detail-item-box')?.classList.remove('is-dropdown-open');
+                    d.querySelector('.dropdown-menu')?._updateCustomScrollbar?.();
                 });
             }
         });
@@ -2180,6 +2327,8 @@ document.addEventListener('DOMContentLoaded', () => {
     function setupRaceNameSuggestion() {
         if (!textLine1Input || !raceSuggestionsBox || !clearRaceInputBtn) return;
 
+        attachCustomScrollbar(raceSuggestionsBox, 'custom-scrollbar-track--suggestions');
+
         function getMatchingRaceGroups(keyword) {
             if (!keyword || allRaceGroups.length === 0) return [];
             const normalizedKw = normalizeText(keyword);
@@ -2333,6 +2482,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (!keyword || allRaceGroups.length === 0) {
                 raceSuggestionsBox.style.display = 'none';
+                raceSuggestionsBox._updateCustomScrollbar?.();
                 validateAllInputs();
                 return;
             }
@@ -2341,11 +2491,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (matches.length === 0) {
                 raceSuggestionsBox.style.display = 'none';
+                raceSuggestionsBox._updateCustomScrollbar?.();
                 validateAllInputs();
                 return;
             }
 
             raceSuggestionsBox.style.display = 'block';
+            raceSuggestionsBox.scrollTop = 0;
             matches.forEach(entry => {
                 const { group, matchedVariant, matchedEdition } = entry;
                 const div = document.createElement('div');
@@ -2422,6 +2574,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 raceSuggestionsBox.appendChild(div);
             });
 
+            if (raceSuggestionsBox._updateCustomScrollbar) {
+                raceSuggestionsBox._updateCustomScrollbar();
+                requestAnimationFrame(() => raceSuggestionsBox._updateCustomScrollbar?.());
+            }
+
             validateAllInputs();
         }
 
@@ -2464,6 +2621,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 } else {
                     raceSuggestionsBox.innerHTML = '';
                     raceSuggestionsBox.style.display = 'none';
+                    raceSuggestionsBox._updateCustomScrollbar?.();
                 }
                 textLine1Input.blur();
             }
@@ -2477,6 +2635,7 @@ document.addEventListener('DOMContentLoaded', () => {
             clearRaceInputBtn.style.display = 'none';
             raceSuggestionsBox.innerHTML = '';
             raceSuggestionsBox.style.display = 'none';
+            raceSuggestionsBox._updateCustomScrollbar?.();
             hideRaceVariantPanel();
             textLine1Input.focus();
             validateAllInputs();
@@ -2492,6 +2651,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!textLine1Input.contains(e.target) && !raceSuggestionsBox.contains(e.target) && !clearRaceInputBtn.contains(e.target)) {
                 raceSuggestionsBox.innerHTML = '';
                 raceSuggestionsBox.style.display = 'none';
+                raceSuggestionsBox._updateCustomScrollbar?.();
             }
         });
 
@@ -2520,6 +2680,7 @@ document.addEventListener('DOMContentLoaded', () => {
         updateLine1CharCount();
         raceSuggestionsBox.innerHTML = '';
         raceSuggestionsBox.style.display = 'none';
+        raceSuggestionsBox._updateCustomScrollbar?.();
         clearRaceInputBtn.style.display = 'block';
 
         if (selectedEdition) {
@@ -2927,8 +3088,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 showToast(t('toastConvertingHeic'), 4000);
                 try {
                     const converter = (typeof HeicTo !== 'undefined') ? HeicTo :
-                                      (typeof heicTo !== 'undefined') ? heicTo :
-                                      (window.HeicTo || window.heicTo || null);
+                        (typeof heicTo !== 'undefined') ? heicTo :
+                            (window.HeicTo || window.heicTo || null);
                     if (!converter) {
                         showToast(t('toastHeicUnsupported'));
                         return;
